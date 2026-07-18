@@ -19,14 +19,14 @@ export function SectionHeading({
 
   return (
     <div className={cn("max-w-2xl", className)}>
-      <p className="mb-3 font-mono text-sm font-semibold tracking-[0.2em] text-primary uppercase">
+      <p className="mb-4 inline-block border-b-2 border-primary pb-2 font-display text-xs tracking-[0.24em] text-primary uppercase">
         {eyebrow}
       </p>
-      <Heading className="text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+      <Heading className="font-display text-4xl leading-tight font-bold tracking-tight text-balance sm:text-5xl">
         {title}
       </Heading>
       {description && (
-        <p className="mt-4 leading-7 text-pretty text-muted-foreground">
+        <p className="mt-4 leading-relaxed text-pretty text-muted-foreground">
           {description}
         </p>
       )}

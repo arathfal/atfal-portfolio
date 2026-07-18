@@ -1,9 +1,16 @@
 import type { Metadata, Viewport } from "next";
+import { Noto_Serif_JP } from "next/font/google";
 
 import { ThemeProvider } from "@/components/layout/theme-provider";
 import { siteKeywords, siteUrl } from "@/lib/site";
 
 import "./globals.css";
+
+const notoSerifJP = Noto_Serif_JP({
+  subsets: ["latin"],
+  weight: ["200", "400", "700", "900"],
+  variable: "--font-display",
+});
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
@@ -45,8 +52,8 @@ export const metadata: Metadata = {
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#fafafa" },
-    { media: "(prefers-color-scheme: dark)", color: "#0d0d10" },
+    { media: "(prefers-color-scheme: light)", color: "#f8f7f4" },
+    { media: "(prefers-color-scheme: dark)", color: "#141312" },
   ],
 };
 
@@ -57,7 +64,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className="min-h-screen bg-background font-sans text-foreground antialiased">
+      <body
+        className={`${notoSerifJP.variable} min-h-screen bg-background font-sans text-foreground antialiased`}
+      >
         <ThemeProvider>{children}</ThemeProvider>
       </body>
     </html>

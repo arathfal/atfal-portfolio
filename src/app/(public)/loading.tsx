@@ -6,14 +6,14 @@ export default function HomeLoading() {
       aria-label="Loading home page"
     >
       <div className="w-full max-w-4xl">
-        <div className="h-8 w-64 animate-pulse rounded-full bg-muted" />
-        <div className="mt-8 h-16 w-full animate-pulse rounded-xl bg-muted sm:h-20" />
-        <div className="mt-4 h-16 w-4/5 animate-pulse rounded-xl bg-muted sm:h-20" />
-        <div className="mt-8 h-6 w-full max-w-2xl animate-pulse rounded bg-muted" />
-        <div className="mt-3 h-6 w-3/4 max-w-xl animate-pulse rounded bg-muted" />
+        <div className="h-8 w-64 animate-pulse rounded-full bg-muted/80" />
+        <div className="mt-8 h-16 w-full animate-pulse rounded-xl bg-muted/80 sm:h-20" />
+        <div className="mt-4 h-16 w-4/5 animate-pulse rounded-xl bg-muted/80 sm:h-20" />
+        <div className="mt-8 h-6 w-full max-w-2xl animate-pulse rounded bg-muted/80" />
+        <div className="mt-3 h-6 w-3/4 max-w-xl animate-pulse rounded bg-muted/80" />
         <div className="mt-10 flex gap-3">
-          <div className="h-12 w-40 animate-pulse rounded-full bg-muted" />
-          <div className="h-12 w-44 animate-pulse rounded-full bg-muted" />
+          <div className="h-12 w-40 animate-pulse rounded-full bg-muted/80" />
+          <div className="h-12 w-44 animate-pulse rounded-full bg-muted/80" />
         </div>
       </div>
     </main>

@@ -10,9 +10,10 @@ import { cn } from "@/lib/utils";
 
 import { ThemeToggle } from "./theme-toggle";
 import Image from "next/image";
+import { ContactDialog } from "./contact-dialog";
 
 const navigation = [
-  { label: "Home / About", href: "/" },
+  { label: "Home", href: "/" },
   { label: "Projects", href: "/projects" },
   { label: "Career", href: "/career" },
 ];
@@ -20,6 +21,7 @@ const navigation = [
 export function Navbar() {
   const pathname = usePathname();
   const [isOpen, setIsOpen] = useState(false);
+  const [showContact, setShowContact] = useState(false);
 
   useEffect(() => {
     setIsOpen(false);
@@ -39,21 +41,21 @@ export function Navbar() {
   }
 
   return (
-    <header className="sticky top-0 z-50 border-b border-border/80 bg-background/85 backdrop-blur-xl">
+    <header className="sticky top-0 z-50 border-b border-border bg-background">
       <nav
         className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-6 lg:px-8"
         aria-label="Primary navigation"
       >
-        <div className="flex items-center gap-2">
-          <div className="overflow-hidden rounded-full bg-white p-0.5">
+        <div className="flex items-center gap-3">
+          <div className="flex size-9 items-center justify-center border border-primary/30 bg-primary-soft/30">
             <Image
               src="/images/Black Logo.png"
-              width={24}
-              height={24}
+              width={22}
+              height={22}
               alt="Logo"
               sizes="100%"
               priority
-              className="shrink-0"
+              className="shrink-0 dark:invert"
             />
           </div>
           <Link
@@ -71,10 +73,10 @@ export function Navbar() {
               key={item.href}
               href={item.href}
               className={cn(
-                "rounded-full px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                "border-b-2 px-4 py-2 text-sm font-medium tracking-[0.08em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                 isActive(item.href)
-                  ? "bg-primary-soft text-primary"
-                  : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                  ? "border-primary text-foreground"
+                  : "border-transparent text-muted-foreground hover:text-foreground",
               )}
               aria-current={isActive(item.href) ? "page" : undefined}
             >
@@ -87,7 +89,14 @@ export function Navbar() {
           <ThemeToggle />
           <button
             type="button"
-            className="inline-flex size-10 items-center justify-center rounded-full border border-border bg-surface text-foreground transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:hidden"
+            onClick={() => setShowContact(true)}
+            className="ml-4 hidden items-center justify-center border border-primary px-5 py-2 text-sm font-medium tracking-[0.08em] text-primary uppercase transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:inline-flex"
+          >
+            Contact
+          </button>
+          <button
+            type="button"
+            className="inline-flex size-10 items-center justify-center border border-border bg-surface text-foreground transition-colors hover:border-primary hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary md:hidden"
             onClick={() => setIsOpen((open) => !open)}
             aria-expanded={isOpen}
             aria-controls="mobile-navigation"
@@ -134,10 +143,10 @@ export function Navbar() {
                   <Link
                     href={item.href}
                     className={cn(
-                      "block rounded-xl px-4 py-3 text-base font-medium transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                      "block border-l-2 px-4 py-3 text-sm font-medium tracking-[0.08em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                       isActive(item.href)
-                        ? "bg-primary-soft text-primary"
-                        : "text-muted-foreground hover:bg-muted hover:text-foreground",
+                        ? "border-primary bg-primary-soft text-foreground"
+                        : "border-transparent text-muted-foreground hover:bg-muted hover:text-foreground",
                     )}
                     aria-current={isActive(item.href) ? "page" : undefined}
                   >
@@ -145,10 +154,31 @@ export function Navbar() {
                   </Link>
                 </motion.div>
               ))}
+              <motion.div
+                variants={{
+                  closed: { opacity: 0, y: -8 },
+                  open: { opacity: 1, y: 0 },
+                }}
+              >
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsOpen(false);
+                    setShowContact(true);
+                  }}
+                  className="mt-2 inline-flex items-center justify-center border border-primary px-5 py-3 text-sm font-medium tracking-[0.08em] text-primary uppercase transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                >
+                  Contact
+                </button>
+              </motion.div>
             </motion.div>
           </motion.div>
         )}
       </AnimatePresence>
+      <ContactDialog
+        isOpen={showContact}
+        onClose={() => setShowContact(false)}
+      />
     </header>
   );
 }

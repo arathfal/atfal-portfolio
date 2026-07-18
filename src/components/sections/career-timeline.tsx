@@ -52,7 +52,7 @@ export function CareerTimeline({ experiences }: { experiences: Experience[] }) {
                   : "lg:col-start-2",
               )}
             >
-              <article className="rounded-3xl border border-border bg-surface p-6 transition-all hover:border-primary/35 sm:p-7">
+              <article className="rounded-3xl border border-border bg-surface p-6 transition-all hover:border-primary/20 sm:p-7">
                 <div
                   className={cn(
                     "flex flex-wrap items-center gap-3",
@@ -64,7 +64,7 @@ export function CareerTimeline({ experiences }: { experiences: Experience[] }) {
                       "rounded-full px-3 py-1 text-xs font-semibold capitalize",
                       isEducation
                         ? "bg-primary-soft text-primary"
-                        : "bg-accent/12 text-accent",
+                        : "bg-primary-soft text-primary",
                     )}
                   >
                     {experience.type}

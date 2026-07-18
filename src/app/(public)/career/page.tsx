@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Milestone } from "lucide-react";
 
 import { CareerTimeline } from "@/components/sections/career-timeline";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { listExperiences } from "@/lib/experiences";
 
 export const dynamic = "force-dynamic";
@@ -31,12 +30,18 @@ async function CareerContent() {
 
   return (
     <main className="mx-auto max-w-6xl px-5 py-20 sm:px-6 sm:py-24 lg:px-8">
-      <SectionHeading
-        eyebrow="Career"
-        title="The path so far."
-        description="A timeline of teams, classrooms, and product challenges that shaped how I approach frontend work today."
-        level="h1"
-      />
+      <div className="max-w-2xl">
+        <p className="mb-4 font-display text-xs tracking-[0.24em] text-primary uppercase">
+          Career
+        </p>
+        <h1 className="font-display text-4xl font-bold tracking-tight">
+          The path so far.
+        </h1>
+        <p className="mt-4 leading-relaxed text-muted-foreground">
+          A timeline of teams, classrooms, and product challenges that shaped
+          how I approach frontend work today.
+        </p>
+      </div>
 
       {experiences.length > 0 ? (
         <CareerTimeline experiences={experiences} />

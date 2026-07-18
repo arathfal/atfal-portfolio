@@ -8,13 +8,11 @@ import {
   Mail,
   Palette,
   Smartphone,
-  Sparkles,
 } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 
 import { Reveal } from "@/components/ui/reveal";
-import { SectionHeading } from "@/components/ui/section-heading";
 
 const skills = [
   { name: "Next.js", icon: Layers3 },
@@ -27,72 +25,57 @@ const skills = [
 
 export function HeroSection() {
   return (
-    <section className="relative isolate overflow-hidden">
-      <div
-        className="pointer-events-none absolute inset-0 -z-10 opacity-70"
-        aria-hidden="true"
-      >
-        <div className="absolute top-24 left-[8%] size-72 rounded-full bg-primary/12 blur-3xl" />
-        <div className="absolute top-40 right-[5%] size-64 rounded-full bg-accent/10 blur-3xl" />
-      </div>
-
-      <div className="mx-auto grid min-h-[calc(100svh-4rem)] max-w-6xl items-center px-5 py-16 sm:px-6 sm:py-20 lg:grid-cols-2 lg:gap-12 lg:px-8">
-        <Reveal className="relative z-10 max-w-2xl">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary-soft px-3 py-1.5 text-sm font-medium text-primary">
-            <Sparkles aria-hidden="true" className="size-4" />
-            Available for thoughtful collaborations
-          </div>
-
-          <p className="mb-4 font-mono text-sm font-semibold tracking-[0.24em] text-muted-foreground uppercase sm:text-base">
-            Hello, I&apos;m Aradea Atfal
+    <section className="relative overflow-hidden">
+      <div className="mx-auto grid min-h-[calc(100svh-4rem)] max-w-6xl items-start gap-12 px-5 py-16 sm:px-6 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:px-8">
+        <div className="pt-12 lg:pt-20">
+          <p className="mb-6 inline-block border-b-2 border-primary pb-2 font-display text-xs tracking-[0.24em] text-primary uppercase">
+            Frontend Developer
           </p>
-          <h1 className="text-4xl leading-[1.08] font-bold tracking-[-0.04em] text-balance sm:text-5xl lg:text-[3.5rem] xl:text-6xl">
-            Frontend developer crafting{" "}
-            <span className="text-primary">clear, fast</span> digital
+          <h1 className="font-display text-4xl leading-[1.08] font-black tracking-tight text-balance sm:text-5xl lg:text-[3.5rem] xl:text-6xl">
+            Crafting <span className="text-primary">clear, fast</span> digital
             experiences.
           </h1>
-          <p className="mt-7 max-w-2xl text-lg leading-8 text-pretty text-muted-foreground sm:text-xl">
+          <p className="mt-7 max-w-md text-lg leading-8 text-pretty text-muted-foreground">
             I turn complex product ideas into accessible interfaces with careful
             interaction, resilient code, and just enough personality.
           </p>
 
-          <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+          <div className="mt-10 flex flex-col gap-4 sm:flex-row">
             <Link
               href="/projects"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full bg-primary px-6 font-semibold text-primary-foreground transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="inline-flex items-center justify-center gap-2 bg-foreground px-8 py-3.5 font-medium text-background transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               Explore my work
               <ArrowRight aria-hidden="true" className="size-4" />
             </Link>
             <a
               href="mailto:aradeaa9@gmail.com"
-              className="inline-flex h-12 items-center justify-center gap-2 rounded-full border border-border bg-surface px-6 font-semibold transition-colors hover:bg-muted focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              className="inline-flex items-center justify-center gap-2 text-muted-foreground underline decoration-1 underline-offset-4 transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               <Mail aria-hidden="true" className="size-4" />
               Start a conversation
             </a>
           </div>
-        </Reveal>
+        </div>
 
-        <Reveal
-          delay={0.12}
-          className="relative mx-auto hidden w-full max-w-[21.6rem] lg:block xl:max-w-[24rem]"
-        >
-          <div
-            className="absolute -inset-3 -z-10 rounded-[2.75rem] bg-primary/10 blur-2xl"
-            aria-hidden="true"
-          />
-          <div className="relative aspect-4/5 overflow-hidden rounded-[2.5rem] border border-primary/20 bg-linear-to-b from-primary-soft via-surface to-accent/10 shadow-[0_30px_90px_-40px_rgba(109,74,255,0.6)]">
+        <div className="relative mx-auto hidden w-full max-w-[24rem] lg:block">
+          <div className="absolute -right-6 -bottom-6 -z-10 h-28 w-28 border-2 border-primary/40" />
+          <div className="absolute -top-4 -left-4 -z-10 h-20 w-20 bg-primary/5" />
+          <div className="relative aspect-[3/4] overflow-hidden bg-border">
             <Image
               src="/images/aradea-hero.png"
               alt="Portrait of Aradea Atfal Risdianto"
               fill
-              sizes="(min-width: 1280px) 405px, 385px"
+              sizes="(min-width: 1280px) 384px, 384px"
               priority
-              className="object-cover object-[center_0%] drop-shadow-[0_25px_35px_rgba(0,0,0,0.22)]"
+              className="object-cover object-[center_20%] contrast-105 grayscale-[40%]"
+            />
+            <div
+              className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-background via-transparent to-transparent"
+              aria-hidden="true"
             />
           </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
@@ -100,22 +83,24 @@ export function HeroSection() {
 
 export function AboutSection() {
   return (
-    <section id="about" className="border-y border-border bg-surface py-24">
-      <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:px-8">
-        <Reveal>
-          <SectionHeading
-            eyebrow="About"
-            title="Design-minded. Engineering-grounded."
-          />
-        </Reveal>
+    <section id="about" className="border-t border-b border-border bg-surface">
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 py-24 sm:px-6 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20 lg:px-8">
+        <div>
+          <p className="font-display text-xs tracking-[0.24em] text-primary uppercase">
+            About
+          </p>
+          <h2 className="mt-4 font-display text-3xl leading-tight font-bold whitespace-pre-line sm:text-4xl">
+            {"Design-minded.\nEngineering-grounded."}
+          </h2>
+        </div>
 
-        <Reveal delay={0.08} className="space-y-5 text-lg leading-8">
+        <div className="space-y-5 text-lg leading-8 text-muted-foreground">
           <p>
             I&apos;m a frontend developer based in Indonesia who enjoys the
             quiet puzzle of making software feel obvious. My sweet spot is where
             visual craft, product thinking, and dependable engineering overlap.
           </p>
-          <p className="text-muted-foreground">
+          <p>
             I care about semantic HTML, smooth performance, inclusive
             interaction, and code that remains pleasant for the next person to
             open. Away from the editor, I&apos;m usually collecting interface
@@ -125,12 +110,12 @@ export function AboutSection() {
             href="https://github.com/arathfal"
             target="_blank"
             rel="noreferrer"
-            className="inline-flex items-center gap-2 rounded-sm font-semibold text-primary hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
+            className="inline-flex items-center gap-2 text-primary hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
           >
             <GitFork aria-hidden="true" className="size-4" />
             Find me on GitHub
           </a>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
@@ -139,21 +124,24 @@ export function AboutSection() {
 export function SkillsSection() {
   return (
     <section className="py-24">
-      <div className="mx-auto max-w-6xl px-5 sm:px-6 lg:px-8">
-        <Reveal>
-          <SectionHeading
-            eyebrow="Toolbox"
-            title="The tools I reach for."
-            description="A focused stack for shipping polished, maintainable products from first component to production."
-          />
-        </Reveal>
+      <div className="mx-auto grid max-w-6xl gap-12 px-5 sm:px-6 lg:grid-cols-[18rem_1fr] lg:px-8">
+        <div>
+          <p className="mb-4 font-display text-xs tracking-[0.24em] text-primary uppercase">
+            Toolbox
+          </p>
+          <h2 className="font-display text-3xl font-bold sm:text-4xl">
+            The tools I reach for.
+          </h2>
+        </div>
 
-        <div className="mt-10 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
+        <div className="grid grid-cols-2 gap-[2px] bg-border sm:grid-cols-3">
           {skills.map(({ name, icon: Icon }, index) => (
             <Reveal key={name} delay={index * 0.045}>
-              <div className="flex min-h-32 flex-col justify-between rounded-2xl border border-border bg-surface p-4 transition-colors hover:border-primary/40 hover:bg-primary-soft">
-                <Icon aria-hidden="true" className="size-6 text-primary" />
-                <span className="mt-6 text-sm font-semibold">{name}</span>
+              <div className="flex min-h-36 flex-col items-center justify-center bg-surface px-8 py-8 text-center transition-colors hover:bg-muted/50">
+                <Icon aria-hidden="true" className="size-7 text-primary" />
+                <span className="mt-5 font-display text-sm font-medium">
+                  {name}
+                </span>
               </div>
             </Reveal>
           ))}

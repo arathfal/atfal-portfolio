@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { FolderOpen } from "lucide-react";
 
 import { ProjectCard } from "@/components/sections/project-card";
-import { SectionHeading } from "@/components/ui/section-heading";
 import { listProjects } from "@/lib/projects";
 
 export const dynamic = "force-dynamic";
@@ -31,15 +30,21 @@ async function ProjectsContent() {
 
   return (
     <main className="mx-auto max-w-6xl px-5 py-20 sm:px-6 sm:py-24 lg:px-8">
-      <SectionHeading
-        eyebrow="Selected work"
-        title="Products built with purpose."
-        description="A mix of product interfaces, experiments, and systems where frontend craft solves a real user problem."
-        level="h1"
-      />
+      <div className="max-w-2xl">
+        <p className="mb-4 font-display text-xs tracking-[0.24em] text-primary uppercase">
+          Selected Work
+        </p>
+        <h1 className="font-display text-4xl font-bold tracking-tight">
+          Products built with purpose.
+        </h1>
+        <p className="mt-4 leading-relaxed text-muted-foreground">
+          A mix of product interfaces, experiments, and systems where frontend
+          craft solves a real user problem.
+        </p>
+      </div>
 
       {projects.length > 0 ? (
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-12 grid gap-6 sm:grid-cols-2">
           {projects.map((project, index) => (
             <ProjectCard key={project.id} project={project} index={index} />
           ))}
