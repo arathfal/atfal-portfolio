@@ -6,16 +6,20 @@ import type { AdminProject } from "./project-domain";
 
 type ProjectFormProps = {
   editing: AdminProject | null;
+  imageError: string | null;
   submitting: boolean;
   deleting: boolean;
+  onImageChange: () => void;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
   onCancel: () => void;
 };
 
 export function ProjectForm({
   editing,
+  imageError,
   submitting,
   deleting,
+  onImageChange,
   onSubmit,
   onCancel,
 }: ProjectFormProps) {
@@ -75,9 +79,28 @@ export function ProjectForm({
             name="image"
             type="file"
             accept="image/jpeg,image/png,image/webp"
+            aria-invalid={imageError ? "true" : undefined}
+            aria-describedby={
+              imageError
+                ? "project-thumbnail-error project-thumbnail-help"
+                : "project-thumbnail-help"
+            }
+            onChange={onImageChange}
             className={inputClass}
           />
-          <span className="mt-1 block text-xs text-muted-foreground">
+          {imageError && (
+            <span
+              id="project-thumbnail-error"
+              role="alert"
+              className="mt-1.5 block text-xs font-medium text-red-600 dark:text-red-400"
+            >
+              {imageError}
+            </span>
+          )}
+          <span
+            id="project-thumbnail-help"
+            className="mt-1 block text-xs text-muted-foreground"
+          >
             JPG, PNG, atau WebP; maksimal 2 MB.
           </span>
         </label>

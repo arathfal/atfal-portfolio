@@ -1,15 +1,26 @@
-import { ContactRound, GitFork, Mail } from "lucide-react";
+import { Mail } from "lucide-react";
+
+import {
+  GitHubIcon,
+  GitLabIcon,
+  LinkedInIcon,
+} from "@/components/ui/brand-icons";
 
 const socialLinks = [
   {
     label: "GitHub",
-    href: "https://github.com/arathfal",
-    icon: GitFork,
+    href: "https://github.com/arathfal/",
+    icon: GitHubIcon,
+  },
+  {
+    label: "GitLab",
+    href: "http://gitlab.com/arathfal/",
+    icon: GitLabIcon,
   },
   {
     label: "LinkedIn",
     href: "https://www.linkedin.com/in/aradea-atfal/",
-    icon: ContactRound,
+    icon: LinkedInIcon,
   },
   {
     label: "Email",

@@ -3,7 +3,6 @@ import {
   Braces,
   Code2,
   Database,
-  GitFork,
   Layers3,
   Mail,
   Palette,
@@ -13,6 +12,7 @@ import Image from "next/image";
 import Link from "next/link";
 
 import { Reveal } from "@/components/ui/reveal";
+import { GitHubIcon } from "@/components/ui/brand-icons";
 
 const skills = [
   { name: "Next.js", icon: Layers3 },
@@ -61,17 +61,17 @@ export function HeroSection() {
         <div className="relative mx-auto hidden w-full max-w-[24rem] lg:block">
           <div className="absolute -right-6 -bottom-6 -z-10 h-28 w-28 border-2 border-primary/40" />
           <div className="absolute -top-4 -left-4 -z-10 h-20 w-20 bg-primary/5" />
-          <div className="relative aspect-[3/4] overflow-hidden bg-border">
+          <div className="relative aspect-3/4 overflow-hidden bg-border">
             <Image
               src="/images/aradea-hero.png"
               alt="Portrait of Aradea Atfal Risdianto"
               fill
               sizes="(min-width: 1280px) 384px, 384px"
               priority
-              className="object-cover object-[center_20%] contrast-105 grayscale-[40%]"
+              className="object-cover object-[center_20%] contrast-105 grayscale-40"
             />
             <div
-              className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-t from-background via-transparent to-transparent"
+              className="pointer-events-none absolute inset-0 z-10 bg-linear-to-t from-background via-transparent to-transparent"
               aria-hidden="true"
             />
           </div>
@@ -90,7 +90,7 @@ export function AboutSection() {
             About
           </p>
           <h2 className="mt-4 font-display text-3xl leading-tight font-bold whitespace-pre-line sm:text-4xl">
-            {"Design-minded.\nEngineering-grounded."}
+            {"Design minded.\nEngineering grounded."}
           </h2>
         </div>
 
@@ -107,12 +107,12 @@ export function AboutSection() {
             references or overthinking a very simple cup of coffee.
           </p>
           <a
-            href="https://github.com/arathfal"
+            href="https://github.com/arathfal/"
             target="_blank"
             rel="noreferrer"
             className="inline-flex items-center gap-2 text-primary hover:underline hover:underline-offset-4 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
           >
-            <GitFork aria-hidden="true" className="size-4" />
+            <GitHubIcon aria-hidden="true" className="size-4" />
             Find me on GitHub
           </a>
         </div>
@@ -134,7 +134,7 @@ export function SkillsSection() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-2 gap-[2px] bg-border sm:grid-cols-3">
+        <div className="grid grid-cols-2 gap-0.5 bg-border sm:grid-cols-3">
           {skills.map(({ name, icon: Icon }, index) => (
             <Reveal key={name} delay={index * 0.045}>
               <div className="flex min-h-36 flex-col items-center justify-center bg-surface px-8 py-8 text-center transition-colors hover:bg-muted/50">

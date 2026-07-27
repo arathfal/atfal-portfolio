@@ -20,23 +20,27 @@ export function ProjectManager({ projects }: { projects: AdminProject[] }) {
   const [items, setItems] = useState(() => sortProjects(projects));
   const [editing, setEditing] = useState<AdminProject | null>(null);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
+  const [imageError, setImageError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [deletingId, setDeletingId] = useState<number | null>(null);
 
   function resetEditor(form?: HTMLFormElement) {
     form?.reset();
     setEditing(null);
+    setImageError(null);
   }
 
   function beginEdit(project: AdminProject) {
     setEditing(project);
     setFeedback(null);
+    setImageError(null);
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function cancelEdit() {
     setEditing(null);
     setFeedback(null);
+    setImageError(null);
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -44,6 +48,7 @@ export function ProjectManager({ projects }: { projects: AdminProject[] }) {
     const formElement = event.currentTarget;
     const editedId = editing?.id ?? null;
     setFeedback(null);
+    setImageError(null);
     setSubmitting(true);
 
     try {
@@ -53,19 +58,28 @@ export function ProjectManager({ projects }: { projects: AdminProject[] }) {
       let thumbnailPublicId = editing?.thumbnailPublicId ?? null;
 
       if (file instanceof File && file.size > 0) {
-        const uploaded = await uploadAdminImage(file, {
-          target: "projects",
-          invalidTypeMessage: "Gunakan gambar JPG, PNG, atau WebP.",
-          maxSizeMessage: "Ukuran gambar maksimal 2 MB.",
-          signatureUnavailableMessage: "Layanan upload gambar tidak tersedia.",
-          uploadFailedMessage: "Upload gambar gagal.",
-        });
-        thumbnail = uploaded.url;
-        thumbnailPublicId = uploaded.publicId;
+        try {
+          const uploaded = await uploadAdminImage(file, {
+            target: "projects",
+            invalidTypeMessage: "Gunakan gambar JPG, PNG, atau WebP.",
+            maxSizeMessage: "Ukuran gambar maksimal 2 MB.",
+            signatureUnavailableMessage:
+              "Layanan upload gambar tidak tersedia.",
+            uploadFailedMessage: "Upload gambar gagal.",
+          });
+          thumbnail = uploaded.url;
+          thumbnailPublicId = uploaded.publicId;
+        } catch (error) {
+          setImageError(
+            error instanceof Error ? error.message : "Upload gambar gagal.",
+          );
+          return;
+        }
       }
 
       if (!thumbnail) {
-        throw new Error("Pilih thumbnail project.");
+        setImageError("Pilih thumbnail project.");
+        return;
       }
 
       const response = await fetch(
@@ -173,8 +187,10 @@ export function ProjectManager({ projects }: { projects: AdminProject[] }) {
         />
         <ProjectForm
           editing={editing}
+          imageError={imageError}
           submitting={submitting}
           deleting={deletingId !== null}
+          onImageChange={() => setImageError(null)}
           onSubmit={submit}
           onCancel={cancelEdit}
         />
