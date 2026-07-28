@@ -6,18 +6,19 @@ import {
   getExperiences,
   getProjects,
 } from "@/lib/data.functions";
+import { PUBLIC_DATA_STALE_TIME } from "@/lib/cache";
 
 export const projectsQueryOptions = (featured = false) =>
   queryOptions({
     queryKey: ["projects", { featured }],
     queryFn: () => getProjects({ data: { featured } }),
-    staleTime: 60_000,
+    staleTime: PUBLIC_DATA_STALE_TIME,
   });
 
 export const experiencesQueryOptions = queryOptions({
   queryKey: ["experiences"],
   queryFn: () => getExperiences(),
-  staleTime: 60_000,
+  staleTime: PUBLIC_DATA_STALE_TIME,
 });
 
 export const adminProjectsQueryOptions = queryOptions({

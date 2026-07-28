@@ -121,8 +121,9 @@ yang sama. Data admin tetap dilindungi pada server function dan API boundary.
   `scripts/assets/aradea-hero.png`.
 - Gambar Cloudinary menghasilkan `srcset`, format otomatis, dan quality
   transformation.
-- Public API memakai CDN `stale-while-revalidate`; auth/admin selalu
-  `private, no-store`.
+- SSR publik, public server functions, dan public API memakai cache Vercel CDN
+  selama 60 detik dengan `stale-while-revalidate` 5 menit. Browser tetap
+  melakukan revalidation; auth/admin selalu `private, no-store`.
 
 ## Database Production
 

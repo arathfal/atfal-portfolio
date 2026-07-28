@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { createPublicCacheHeaders } from "@/lib/cache";
 import { listExperiences } from "@/lib/experiences.server";
 
 export const Route = createFileRoute("/api/career")({
@@ -8,10 +9,7 @@ export const Route = createFileRoute("/api/career")({
       GET: async () => {
         try {
           return Response.json(await listExperiences(), {
-            headers: {
-              "Cache-Control":
-                "public, max-age=0, s-maxage=60, stale-while-revalidate=300",
-            },
+            headers: createPublicCacheHeaders(),
           });
         } catch (error) {
           console.error("GET /api/career failed:", error);

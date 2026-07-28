@@ -1,8 +1,12 @@
 import { redirect } from "@tanstack/react-router";
 import { createServerFn } from "@tanstack/react-start";
-import { getRequestHost } from "@tanstack/react-start/server";
+import {
+  getRequestHost,
+  setResponseHeaders,
+} from "@tanstack/react-start/server";
 
 import { hasAdminSession } from "@/lib/auth.server";
+import { createPublicCacheHeaders } from "@/lib/cache";
 import {
   listAdminExperiences,
   listExperiences,
@@ -52,13 +56,17 @@ export const getProjects = createServerFn({ method: "GET" })
   .validator((data: { featured?: boolean }) => ({
     featured: data.featured === true,
   }))
-  .handler(({ data }) =>
-    loadData("Loading public projects", () => listProjects(data.featured)),
-  );
+  .handler(({ data }) => {
+    setResponseHeaders(createPublicCacheHeaders());
+    return loadData("Loading public projects", () =>
+      listProjects(data.featured),
+    );
+  });
 
-export const getExperiences = createServerFn({ method: "GET" }).handler(() =>
-  loadData("Loading public experiences", listExperiences),
-);
+export const getExperiences = createServerFn({ method: "GET" }).handler(() => {
+  setResponseHeaders(createPublicCacheHeaders());
+  return loadData("Loading public experiences", listExperiences);
+});
 
 export const getAdminProjects = createServerFn({ method: "GET" }).handler(
   async () => {

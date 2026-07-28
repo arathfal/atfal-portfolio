@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { createPublicCacheHeaders } from "@/lib/cache";
 import { listProjects } from "@/lib/projects.server";
 
 export const Route = createFileRoute("/api/projects")({
@@ -22,10 +23,7 @@ export const Route = createFileRoute("/api/projects")({
 
           const projects = await listProjects(featuredParam === "true");
           return Response.json(projects, {
-            headers: {
-              "Cache-Control":
-                "public, max-age=0, s-maxage=60, stale-while-revalidate=300",
-            },
+            headers: createPublicCacheHeaders(),
           });
         } catch (error) {
           console.error("GET /api/projects failed:", error);

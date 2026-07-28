@@ -173,6 +173,10 @@ dilakukan.
 - Gunakan TanStack `Link` untuk navigasi internal.
 - Biarkan Prettier dan plugin Tailwind mengatur format/urutan class.
 - Periksa output build agar admin code tidak membengkakkan initial public route.
+- Pertahankan public cache policy di `src/lib/cache.ts`: browser tidak menyimpan
+  respons stale, sedangkan CDN dapat menyimpan 60 detik dan melakukan
+  stale-while-revalidate selama 5 menit. Jangan terapkan shared cache pada
+  hostname admin, auth, atau data yang bergantung pada session.
 
 ## Database dan Operasi Berisiko
 
