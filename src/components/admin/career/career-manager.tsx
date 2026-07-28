@@ -1,5 +1,6 @@
 "use client";
 
+import { useQueryClient } from "@tanstack/react-query";
 import type { FormEvent } from "react";
 import { useState } from "react";
 
@@ -20,6 +21,7 @@ export function CareerManager({
 }: {
   experiences: AdminExperience[];
 }) {
+  const queryClient = useQueryClient();
   const [items, setItems] = useState(() => sortExperiences(experiences));
   const [editing, setEditing] = useState<AdminExperience | null>(null);
   const [current, setCurrent] = useState(true);
@@ -98,15 +100,17 @@ export function CareerManager({
         throw new Error("Data career dari server tidak lengkap.");
       }
 
-      setItems((existing) =>
+      const updateExperiences = (existing: AdminExperience[] = []) =>
         sortExperiences(
           editedId
             ? existing.map((experience) =>
                 experience.id === editedId ? result : experience,
               )
             : [result, ...existing],
-        ),
-      );
+        );
+      setItems(updateExperiences);
+      queryClient.setQueryData(["admin", "experiences"], updateExperiences);
+      void queryClient.invalidateQueries({ queryKey: ["experiences"] });
       resetEditor(formElement);
       setFeedback({
         type: "success",
@@ -146,6 +150,11 @@ export function CareerManager({
       setItems((existing) =>
         existing.filter((item) => item.id !== experience.id),
       );
+      queryClient.setQueryData<AdminExperience[]>(
+        ["admin", "experiences"],
+        (existing = []) => existing.filter((item) => item.id !== experience.id),
+      );
+      void queryClient.invalidateQueries({ queryKey: ["experiences"] });
       if (editing?.id === experience.id) resetEditor();
       setFeedback({
         type: "success",

@@ -1,7 +1,7 @@
 import { BriefcaseBusiness, GraduationCap } from "lucide-react";
-import Image from "next/image";
 
 import { Reveal } from "@/components/ui/reveal";
+import { ResponsiveImage } from "@/components/ui/responsive-image";
 import { cn } from "@/lib/utils";
 import type { Experience } from "@/types";
 
@@ -85,7 +85,7 @@ export function CareerTimeline({ experiences }: { experiences: Experience[] }) {
                 >
                   <div className="relative flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-muted text-sm font-bold text-primary">
                     {experience.logo ? (
-                      <Image
+                      <ResponsiveImage
                         src={experience.logo}
                         alt=""
                         fill

@@ -1,7 +1,7 @@
 import { ArrowUpRight, GitFork } from "lucide-react";
-import Image from "next/image";
 
 import { Reveal } from "@/components/ui/reveal";
+import { ResponsiveImage } from "@/components/ui/responsive-image";
 import type { Project } from "@/types";
 
 export function ProjectCard({
@@ -15,7 +15,7 @@ export function ProjectCard({
     <Reveal delay={(index % 3) * 0.06} className="h-full">
       <article className="flex h-full flex-col overflow-hidden border border-border bg-surface transition-colors hover:bg-muted/30">
         <div className="relative aspect-2/1 overflow-hidden border-b border-border bg-muted">
-          <Image
+          <ResponsiveImage
             src={project.thumbnail}
             alt={`Preview of ${project.title}`}
             fill

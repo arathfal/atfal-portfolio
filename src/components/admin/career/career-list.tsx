@@ -5,8 +5,8 @@ import {
   Pencil,
   Trash2,
 } from "lucide-react";
-import Image from "next/image";
 
+import { ResponsiveImage } from "@/components/ui/responsive-image";
 import {
   companyInitials,
   formatDate,
@@ -54,7 +54,7 @@ export function CareerList({
             <div className="flex flex-col gap-5 sm:flex-row sm:items-start">
               <div className="relative flex size-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-border bg-muted font-semibold text-muted-foreground">
                 {experience.logo ? (
-                  <Image
+                  <ResponsiveImage
                     src={experience.logo}
                     alt={`Logo ${experience.company}`}
                     fill

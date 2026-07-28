@@ -1,6 +1,6 @@
 import { ImageIcon, LoaderCircle, Pencil, Star, Trash2 } from "lucide-react";
-import Image from "next/image";
 
+import { ResponsiveImage } from "@/components/ui/responsive-image";
 import type { AdminProject } from "./project-domain";
 
 type ProjectListProps = {
@@ -46,7 +46,7 @@ export function ProjectList({
             <div className="grid sm:grid-cols-[160px_minmax(0,1fr)]">
               <div className="relative min-h-36 overflow-hidden border-b border-border bg-muted sm:min-h-full sm:border-r sm:border-b-0">
                 {project.thumbnail ? (
-                  <Image
+                  <ResponsiveImage
                     src={project.thumbnail}
                     alt=""
                     fill

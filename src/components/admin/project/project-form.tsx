@@ -110,7 +110,7 @@ export function ProjectForm({
             name="techStack"
             required
             defaultValue={editing?.techStack.join(", ")}
-            placeholder="Next.js, TypeScript, Prisma"
+            placeholder="TanStack Start, TypeScript, Prisma"
             className={inputClass}
           />
         </label>

@@ -1,21 +1,20 @@
-import type { NextRequest } from "next/server";
-
-export const ADMIN_HOSTNAME =
-  process.env.ADMIN_HOSTNAME ?? "admin.aradea-atfal.my.id";
-
 export function normalizeHostname(value: string | null): string {
   return (value ?? "").split(",")[0].trim().replace(/:\d+$/, "").toLowerCase();
 }
 
-export function getRequestHostname(request: NextRequest): string {
+export function getRequestHostname(request: Request): string {
   return normalizeHostname(
     request.headers.get("x-forwarded-host") ?? request.headers.get("host"),
   );
 }
 
+export function getAdminHostname(): string {
+  return process.env.ADMIN_HOSTNAME ?? "admin.aradea-atfal.my.id";
+}
+
 export function isAdminHostname(hostname: string): boolean {
   return (
-    hostname === ADMIN_HOSTNAME ||
+    hostname === getAdminHostname() ||
     hostname === "admin.localhost" ||
     hostname.endsWith(".admin.localhost")
   );
@@ -25,12 +24,10 @@ export function isLocalHostname(hostname: string): boolean {
   return hostname === "localhost" || hostname.endsWith(".localhost");
 }
 
-export function hasValidMutationOrigin(request: NextRequest): boolean {
+export function hasValidMutationOrigin(request: Request): boolean {
   const origin = request.headers.get("origin");
 
-  if (!origin) {
-    return false;
-  }
+  if (!origin) return false;
 
   try {
     return (

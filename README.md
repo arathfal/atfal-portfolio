@@ -1,25 +1,33 @@
 # Aradea — Portfolio & Admin
 
-Portfolio Next.js 15 dengan website publik dan dashboard admin berbasis
-hostname dalam satu deployment Vercel.
+Portfolio full-stack berbasis TanStack Start dengan website publik dan dashboard
+admin berbasis hostname dalam satu deployment.
+
+## Stack
+
+- TanStack Start dan TanStack Router untuk SSR, routing, server functions, dan
+  server routes.
+- TanStack Query dengan SSR dehydration/hydration.
+- React 19, TypeScript strict, Vite 8, dan Tailwind CSS 4.
+- Prisma 6 dengan PostgreSQL.
+- Nitro sebagai server/deployment adapter.
+- Cloudinary signed upload untuk gambar portfolio.
 
 ## Fitur
 
 - Home/About dengan hero, CTA, intro, dan tech stack.
-- Halaman Projects berbasis database dengan card responsif.
-- Career timeline untuk pengalaman kerja dan pendidikan.
+- Halaman Projects dan Career yang dirender melalui SSR.
 - Public read-only API untuk projects dan career.
-- Dashboard CRUD pada `admin.aradea-atfal.my.id`.
-- Session cookie custom dan signed upload Cloudinary untuk thumbnail project
-  serta logo company/institution opsional.
-- PostgreSQL sebagai satu-satunya database untuk development dan production.
-- Dark mode dengan preferensi tersimpan.
-- Animasi reveal yang menghormati reduced-motion.
-- Metadata SEO, Open Graph, loading state, error boundary, dan empty state.
+- Dashboard CRUD di `admin.aradea-atfal.my.id`.
+- Session cookie custom dan validasi same-origin untuk mutasi.
+- Signed Cloudinary upload untuk thumbnail project dan logo career.
+- Dark mode tanpa flash saat hydration.
+- Metadata SEO, Open Graph, sitemap, robots, loading state, dan error boundary.
+- Route-based code splitting serta responsive Cloudinary images.
 
 ## Persyaratan
 
-- Node.js 20 atau lebih baru.
+- Node.js 22.12 atau lebih baru.
 - pnpm 10 atau lebih baru.
 
 ## Menjalankan Project
@@ -30,14 +38,13 @@ hostname dalam satu deployment Vercel.
    pnpm install
    ```
 
-2. Salin environment variable:
+2. Salin dan isi environment variable:
 
    ```bash
-   cp .env.example .env
+   cp .env.example .env.local
    ```
 
-3. Isi `DATABASE_URL`, `DIRECT_DATABASE_URL`, environment variable admin, dan
-   Cloudinary pada `.env`, lalu generate Prisma Client:
+3. Generate Prisma Client:
 
    ```bash
    pnpm prisma:generate
@@ -54,78 +61,107 @@ Buka:
 - Publik: [http://localhost:3000](http://localhost:3000)
 - Admin: [http://admin.localhost:3000](http://admin.localhost:3000)
 
+TanStack route tree digenerate otomatis saat development/build. Untuk
+regenerasi manual:
+
+```bash
+pnpm generate-routes
+```
+
 ## Script
 
 ```bash
 pnpm dev
 pnpm build
 pnpm start
+pnpm preview
+pnpm generate-routes
 pnpm lint
 pnpm typecheck
+pnpm format
+pnpm format:check
+pnpm optimize-images
 pnpm prisma:generate
+pnpm prisma:validate
 pnpm prisma:migrate
 pnpm prisma:migrate:deploy
-pnpm prisma:validate
 ```
 
 ## Struktur Utama
 
 ```text
-src/app/
-├── (public)/
-├── admin/
-└── api/
-prisma/
-├── migrations/
-└── schema.prisma
+src/
+├── routes/                 # Page routes dan server/API routes
+├── components/             # UI publik, admin, layout, dan primitives
+├── lib/
+│   ├── *.server.ts         # Database, auth, dan integration server-only
+│   ├── *.functions.ts      # Type-safe TanStack server functions
+│   └── queries.ts          # TanStack Query options dan cache keys
+├── router.tsx              # Router dan SSR Query integration
+├── server.ts               # Server entry, canonical redirect, security header
+├── start.ts                # Global CSRF middleware
+└── styles.css              # Tailwind dan design tokens
 ```
 
-## Neon Production
+Route `/`, `/projects`, dan `/career` memilih surface berdasarkan hostname.
+Domain publik menampilkan portfolio; `admin.*` menampilkan dashboard dengan URL
+yang sama. Data admin tetap dilindungi pada server function dan API boundary.
 
-`DATABASE_URL` memakai Neon pooled connection dan `DIRECT_DATABASE_URL`
-memakai direct connection. Konfigurasi lokal saat ini mengarah ke PostgreSQL
-production yang sama, sehingga semua operasi CRUD dari development akan
-mengubah data production.
+## SEO dan Performance
+
+- Semua page route menghasilkan full-document SSR.
+- Metadata route dikelola melalui `head()` dan tersedia pada HTML awal.
+- `robots.txt` dan `sitemap.xml` disajikan sebagai server routes.
+- Project/career diprefetch pada loader dan dihydrate melalui TanStack Query
+  tanpa duplicate client fetch.
+- Route components di-code-split oleh TanStack Start.
+- Noto Serif JP Latin di-self-host sebagai satu variable font.
+- Hero lokal disajikan sebagai AVIF/WebP responsif; jalankan
+  `pnpm optimize-images` setelah mengganti PNG sumber di
+  `scripts/assets/aradea-hero.png`.
+- Gambar Cloudinary menghasilkan `srcset`, format otomatis, dan quality
+  transformation.
+- Public API memakai CDN `stale-while-revalidate`; auth/admin selalu
+  `private, no-store`.
+
+## Database Production
+
+`DATABASE_URL` dapat memakai Neon pooled connection dan
+`DIRECT_DATABASE_URL` memakai direct connection. Konfigurasi lokal bisa
+mengarah ke PostgreSQL production yang sama, sehingga operasi CRUD dari
+development dapat mengubah data production.
 
 Migration tidak dijalankan otomatis saat build. Jalankan deploy migration hanya
-ketika ada perubahan schema yang memang siap diterapkan:
+ketika ada perubahan schema yang siap diterapkan:
 
 ```bash
 pnpm prisma:migrate:deploy
 pnpm build
 ```
 
-Riwayat migration PostgreSQL yang ada dipertahankan di `prisma/migrations`.
-Jika database production sudah memiliki tabel tetapi migration awal belum
-tercatat di `_prisma_migrations`, baseline migration tersebut terlebih dahulu
-sebelum menjalankan `prisma:migrate:deploy`. Jangan menjalankan migration awal
-ulang terhadap tabel production yang sudah ada.
+Jangan menjalankan seed, reset, migration, atau mutation test terhadap database
+production. Gunakan database staging terpisah untuk pengujian CRUD.
 
-## Vercel dan Domain
+## Deployment
+
+Build Nitro menghasilkan server di `.output/server/index.mjs`:
 
 ```bash
-vercel link --project aradea-atfal
-vercel domains add aradea-atfal.my.id
-vercel domains add admin.aradea-atfal.my.id
-vercel domains inspect aradea-atfal.my.id
-vercel domains inspect admin.aradea-atfal.my.id
+pnpm build
+pnpm start
 ```
 
-Dengan konfigurasi domain saat ini, Vercel meminta record berikut pada
-provider DNS:
+Untuk Vercel, gunakan build command `pnpm build` dan pastikan environment
+variable pada `.env.example` tersedia. `VITE_SITE_URL` harus berisi URL publik
+canonical, sedangkan `ADMIN_HOSTNAME` berisi hostname admin.
+
+Domain production:
 
 ```text
-A  @      76.76.21.21
-A  admin  76.76.21.21
+aradea-atfal.my.id
+admin.aradea-atfal.my.id
 ```
 
-Hapus record A/AAAA/CNAME lain yang konflik pada host yang sama, lalu tunggu
-Vercel menerbitkan sertifikat HTTPS.
-
-Cloudinary upload preset wajib bertipe signed, mengizinkan folder dinamis
-`portfolio/projects` dan `portfolio/career`, serta membatasi format ke
-JPG/JPEG/PNG/WebP dan ukuran maksimum 2 MB. Career tanpa logo akan memakai
-placeholder inisial.
-
-Sebelum dipublikasikan, ganti nama, email, tautan sosial, dan URL
-demo/repository dengan informasi asli.
+Cloudinary upload preset wajib signed, mengizinkan folder dinamis
+`portfolio/projects` dan `portfolio/career`, membatasi format ke
+JPG/JPEG/PNG/WebP, dan ukuran maksimum 2 MB.

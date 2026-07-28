@@ -15,12 +15,10 @@
 /test-results/
 /playwright-report/
 
-# next.js
-/.next/
-/out/
-
 # production
 /build
+/.output/
+/.nitro/
 
 # misc
 .DS_Store
@@ -55,4 +53,3 @@ yarn.lock
 
 # typescript
 *.tsbuildinfo
-next-env.d.ts

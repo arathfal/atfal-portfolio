@@ -1,5 +1,8 @@
 export const siteUrl =
-  process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000";
+  import.meta.env.VITE_SITE_URL ??
+  (import.meta.env.PROD
+    ? "https://aradea-atfal.my.id"
+    : "http://localhost:3000");
 
 export const siteKeywords = [
   "Aradea",
@@ -14,7 +17,7 @@ export const siteKeywords = [
   "Web Developer",
   "Software Engineer",
   "React Developer",
-  "Next.js Developer",
+  "TanStack Start Developer",
   "TypeScript Developer",
   "JavaScript Developer",
   "Frontend Engineer",

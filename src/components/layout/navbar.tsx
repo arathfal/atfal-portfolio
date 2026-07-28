@@ -1,15 +1,13 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { Link, useRouterState } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
+import { ResponsiveImage } from "@/components/ui/responsive-image";
 import { cn } from "@/lib/utils";
 
 import { ThemeToggle } from "./theme-toggle";
-import Image from "next/image";
 import { ContactDialog } from "./contact-dialog";
 
 const navigation = [
@@ -19,13 +17,11 @@ const navigation = [
 ];
 
 export function Navbar() {
-  const pathname = usePathname();
+  const pathname = useRouterState({
+    select: (state) => state.location.pathname,
+  });
   const [isOpen, setIsOpen] = useState(false);
   const [showContact, setShowContact] = useState(false);
-
-  useEffect(() => {
-    setIsOpen(false);
-  }, [pathname]);
 
   useEffect(() => {
     function closeOnEscape(event: KeyboardEvent) {
@@ -48,7 +44,7 @@ export function Navbar() {
       >
         <div className="flex items-center gap-3">
           <div className="flex size-9 items-center justify-center border border-primary/30 bg-primary-soft/30">
-            <Image
+            <ResponsiveImage
               src="/images/Black Logo.png"
               width={22}
               height={22}
@@ -59,7 +55,7 @@ export function Navbar() {
             />
           </div>
           <Link
-            href="/"
+            to="/"
             className="rounded-sm text-lg font-bold tracking-tight focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-primary"
             aria-label="Aradea Atfal — Home"
           >
@@ -71,7 +67,7 @@ export function Navbar() {
           {navigation.map((item) => (
             <Link
               key={item.href}
-              href={item.href}
+              to={item.href}
               className={cn(
                 "border-b-2 px-4 py-2 text-sm font-medium tracking-[0.08em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
                 isActive(item.href)
@@ -113,68 +109,51 @@ export function Navbar() {
         </div>
       </nav>
 
-      <AnimatePresence initial={false}>
-        {isOpen && (
-          <motion.div
-            id="mobile-navigation"
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.22, ease: "easeOut" }}
-            className="overflow-hidden border-t border-border bg-background md:hidden"
-          >
-            <motion.div
-              initial="closed"
-              animate="open"
-              variants={{
-                closed: {},
-                open: { transition: { staggerChildren: 0.05 } },
-              }}
-              className="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-4 sm:px-6"
-            >
-              {navigation.map((item) => (
-                <motion.div
-                  key={item.href}
-                  variants={{
-                    closed: { opacity: 0, y: -8 },
-                    open: { opacity: 1, y: 0 },
-                  }}
-                >
-                  <Link
-                    href={item.href}
-                    className={cn(
-                      "block border-l-2 px-4 py-3 text-sm font-medium tracking-[0.08em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
-                      isActive(item.href)
-                        ? "border-primary bg-primary-soft text-foreground"
-                        : "border-transparent text-muted-foreground hover:bg-muted hover:text-foreground",
-                    )}
-                    aria-current={isActive(item.href) ? "page" : undefined}
-                  >
-                    {item.label}
-                  </Link>
-                </motion.div>
-              ))}
-              <motion.div
-                variants={{
-                  closed: { opacity: 0, y: -8 },
-                  open: { opacity: 1, y: 0 },
-                }}
+      {isOpen && (
+        <div
+          id="mobile-navigation"
+          className="animate-menu-in overflow-hidden border-t border-border bg-background md:hidden"
+        >
+          <div className="mx-auto flex max-w-6xl flex-col gap-1 px-5 py-4 sm:px-6">
+            {navigation.map((item, index) => (
+              <div
+                key={item.href}
+                className="animate-menu-item"
+                style={{ animationDelay: `${index * 50}ms` }}
               >
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsOpen(false);
-                    setShowContact(true);
-                  }}
-                  className="mt-2 inline-flex items-center justify-center border border-primary px-5 py-3 text-sm font-medium tracking-[0.08em] text-primary uppercase transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+                <Link
+                  to={item.href}
+                  onClick={() => setIsOpen(false)}
+                  className={cn(
+                    "block border-l-2 px-4 py-3 text-sm font-medium tracking-[0.08em] uppercase transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary",
+                    isActive(item.href)
+                      ? "border-primary bg-primary-soft text-foreground"
+                      : "border-transparent text-muted-foreground hover:bg-muted hover:text-foreground",
+                  )}
+                  aria-current={isActive(item.href) ? "page" : undefined}
                 >
-                  Contact
-                </button>
-              </motion.div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+                  {item.label}
+                </Link>
+              </div>
+            ))}
+            <div
+              className="animate-menu-item"
+              style={{ animationDelay: `${navigation.length * 50}ms` }}
+            >
+              <button
+                type="button"
+                onClick={() => {
+                  setIsOpen(false);
+                  setShowContact(true);
+                }}
+                className="mt-2 inline-flex items-center justify-center border border-primary px-5 py-3 text-sm font-medium tracking-[0.08em] text-primary uppercase transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
+              >
+                Contact
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
       <ContactDialog
         isOpen={showContact}
         onClose={() => setShowContact(false)}

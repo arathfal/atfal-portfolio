@@ -1,5 +1,6 @@
 "use client";
 
+import { useQueryClient } from "@tanstack/react-query";
 import type { FormEvent } from "react";
 import { useState } from "react";
 
@@ -17,6 +18,7 @@ import { ProjectForm } from "./project-form";
 import { ProjectList } from "./project-list";
 
 export function ProjectManager({ projects }: { projects: AdminProject[] }) {
+  const queryClient = useQueryClient();
   const [items, setItems] = useState(() => sortProjects(projects));
   const [editing, setEditing] = useState<AdminProject | null>(null);
   const [feedback, setFeedback] = useState<Feedback | null>(null);
@@ -109,15 +111,17 @@ export function ProjectManager({ projects }: { projects: AdminProject[] }) {
         throw new Error("Data project dari server tidak lengkap.");
       }
 
-      setItems((current) =>
+      const updateProjects = (current: AdminProject[] = []) =>
         sortProjects(
           editedId
             ? current.map((project) =>
                 project.id === editedId ? result : project,
               )
             : [result, ...current],
-        ),
-      );
+        );
+      setItems(updateProjects);
+      queryClient.setQueryData(["admin", "projects"], updateProjects);
+      void queryClient.invalidateQueries({ queryKey: ["projects"] });
       resetEditor(formElement);
       setFeedback({
         type: "success",
@@ -155,6 +159,11 @@ export function ProjectManager({ projects }: { projects: AdminProject[] }) {
       }
 
       setItems((current) => current.filter((item) => item.id !== project.id));
+      queryClient.setQueryData<AdminProject[]>(
+        ["admin", "projects"],
+        (current = []) => current.filter((item) => item.id !== project.id),
+      );
+      void queryClient.invalidateQueries({ queryKey: ["projects"] });
       if (editing?.id === project.id) resetEditor();
       setFeedback({
         type: "success",

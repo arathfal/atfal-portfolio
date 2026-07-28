@@ -8,14 +8,14 @@ import {
   Palette,
   Smartphone,
 } from "lucide-react";
-import Image from "next/image";
-import Link from "next/link";
+import { Link } from "@tanstack/react-router";
 
 import { Reveal } from "@/components/ui/reveal";
 import { GitHubIcon } from "@/components/ui/brand-icons";
+import { ResponsiveImage } from "@/components/ui/responsive-image";
 
 const skills = [
-  { name: "Next.js", icon: Layers3 },
+  { name: "TanStack Start", icon: Layers3 },
   { name: "React", icon: Code2 },
   { name: "TypeScript", icon: Braces },
   { name: "Tailwind CSS", icon: Palette },
@@ -42,7 +42,7 @@ export function HeroSection() {
 
           <div className="mt-10 flex flex-col gap-4 sm:flex-row">
             <Link
-              href="/projects"
+              to="/projects"
               className="inline-flex items-center justify-center gap-2 bg-foreground px-8 py-3.5 font-medium text-background transition-colors hover:bg-primary hover:text-primary-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-primary"
             >
               Explore my work
@@ -62,8 +62,20 @@ export function HeroSection() {
           <div className="absolute -right-6 -bottom-6 -z-10 h-28 w-28 border-2 border-primary/40" />
           <div className="absolute -top-4 -left-4 -z-10 h-20 w-20 bg-primary/5" />
           <div className="relative aspect-3/4 overflow-hidden bg-border">
-            <Image
-              src="/images/aradea-hero.png"
+            <ResponsiveImage
+              src="/images/aradea-hero-768.webp"
+              sources={[
+                {
+                  srcSet:
+                    "/images/aradea-hero-384.avif 384w, /images/aradea-hero-768.avif 768w",
+                  type: "image/avif",
+                },
+                {
+                  srcSet:
+                    "/images/aradea-hero-384.webp 384w, /images/aradea-hero-768.webp 768w",
+                  type: "image/webp",
+                },
+              ]}
               alt="Portrait of Aradea Atfal Risdianto"
               fill
               sizes="(min-width: 1280px) 384px, 384px"

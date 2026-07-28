@@ -1,8 +1,9 @@
-.next
+.output
+.nitro
 node_modules
-out
 build
 coverage
 prisma/dev.db
 package-lock.json
 public/
+src/routeTree.gen.ts
