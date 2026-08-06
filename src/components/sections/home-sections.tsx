@@ -6,7 +6,7 @@ import {
   Layers3,
   Mail,
   Palette,
-  Smartphone,
+  Server,
 } from "lucide-react";
 import { Link } from "@tanstack/react-router";
 
@@ -15,12 +15,12 @@ import { GitHubIcon } from "@/components/ui/brand-icons";
 import { ResponsiveImage } from "@/components/ui/responsive-image";
 
 const skills = [
-  { name: "TanStack Start", icon: Layers3 },
   { name: "React", icon: Code2 },
+  { name: "Next.js", icon: Layers3 },
   { name: "TypeScript", icon: Braces },
+  { name: "Express", icon: Server },
   { name: "Tailwind CSS", icon: Palette },
-  { name: "Prisma", icon: Database },
-  { name: "Responsive UI", icon: Smartphone },
+  { name: "PostgreSQL", icon: Database },
 ];
 
 export function HeroSection() {
