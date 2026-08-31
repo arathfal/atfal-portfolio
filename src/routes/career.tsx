@@ -38,13 +38,13 @@ export const Route = createFileRoute("/career")({
             {
               name: "description",
               content:
-                "A timeline of Aradea Atfal's frontend development experience and education.",
+                "A timeline of Aradea Atfal's fullstack development experience and education, rooted in deep frontend expertise.",
             },
             { property: "og:title", content: "Career | Aradea Atfal" },
             {
               property: "og:description",
               content:
-                "A timeline of frontend development experience, product work, and education.",
+                "A timeline of fullstack development experience, deep frontend expertise, product work, and education.",
             },
             { property: "og:url", content: `${siteUrl}/career` },
           ],
@@ -89,7 +89,8 @@ function PublicCareer() {
           </h1>
           <p className="mt-4 leading-relaxed text-muted-foreground">
             A timeline of teams, classrooms, and product challenges that shaped
-            how I approach frontend work today.
+            how I approach fullstack work today, where frontend craft is my
+            foundation.
           </p>
         </div>
 
