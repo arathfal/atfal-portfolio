@@ -29,7 +29,7 @@ export function HeroSection() {
       <div className="mx-auto grid min-h-[calc(100svh-4rem)] max-w-6xl items-start gap-12 px-5 py-16 sm:px-6 sm:py-20 lg:grid-cols-2 lg:gap-16 lg:px-8">
         <div className="pt-12 lg:pt-20">
           <p className="mb-6 inline-block border-b-2 border-primary pb-2 font-display text-xs tracking-[0.24em] text-primary uppercase">
-            Frontend Developer
+            Fullstack Developer
           </p>
           <h1 className="font-display text-4xl leading-[1.08] font-black tracking-tight text-balance sm:text-5xl lg:text-[3.5rem] xl:text-6xl">
             Crafting <span className="text-primary">clear, fast</span> digital
@@ -108,9 +108,10 @@ export function AboutSection() {
 
         <div className="space-y-5 text-lg leading-8 text-muted-foreground">
           <p>
-            I&apos;m a frontend developer based in Indonesia who enjoys the
-            quiet puzzle of making software feel obvious. My sweet spot is where
-            visual craft, product thinking, and dependable engineering overlap.
+            I&apos;m a fullstack developer with deep frontend expertise, based
+            in Indonesia, who enjoys the quiet puzzle of making software feel
+            obvious. My sweet spot is where visual craft, product thinking, and
+            dependable engineering overlap.
           </p>
           <p>
             I care about semantic HTML, smooth performance, inclusive

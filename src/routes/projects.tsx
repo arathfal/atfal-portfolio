@@ -35,13 +35,13 @@ export const Route = createFileRoute("/projects")({
             {
               name: "description",
               content:
-                "A selection of frontend projects spanning commerce, analytics, collaboration, travel, and fintech.",
+                "A selection of fullstack projects spanning commerce, analytics, collaboration, travel, and fintech.",
             },
             { property: "og:title", content: "Projects | Aradea Atfal" },
             {
               property: "og:description",
               content:
-                "Selected frontend work spanning commerce, analytics, collaboration, travel, and fintech.",
+                "Selected fullstack work spanning commerce, analytics, collaboration, travel, and fintech.",
             },
             { property: "og:url", content: `${siteUrl}/projects` },
           ],
@@ -85,8 +85,9 @@ function PublicProjects() {
             Products built with purpose.
           </h1>
           <p className="mt-4 leading-relaxed text-muted-foreground">
-            A mix of product interfaces, experiments, and systems where frontend
-            craft solves a real user problem.
+            A mix of product interfaces, experiments, and systems where
+            fullstack engineering, led by deep frontend craft, solves a real
+            user problem.
           </p>
         </div>
 

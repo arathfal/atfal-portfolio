@@ -30,11 +30,11 @@ export const Route = createRootRouteWithContext<RouterContext>()({
         name: "viewport",
         content: "width=device-width, initial-scale=1",
       },
-      { title: "Aradea Atfal — Frontend Developer" },
+      { title: "Aradea Atfal — Fullstack Developer" },
       {
         name: "description",
         content:
-          "Frontend developer portfolio focused on accessible interfaces, thoughtful interaction, and dependable engineering.",
+          "Fullstack developer portfolio with deep frontend expertise, focused on accessible interfaces, thoughtful interaction, and dependable engineering.",
       },
       { name: "keywords", content: siteKeywords.join(", ") },
       { property: "og:type", content: "website" },
@@ -42,7 +42,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       { property: "og:site_name", content: "Aradea Atfal Portfolio" },
       {
         property: "og:title",
-        content: "Aradea Atfal — Frontend Developer",
+        content: "Aradea Atfal — Fullstack Developer",
       },
       {
         property: "og:description",
@@ -53,7 +53,7 @@ export const Route = createRootRouteWithContext<RouterContext>()({
       { name: "twitter:card", content: "summary_large_image" },
       {
         name: "twitter:title",
-        content: "Aradea Atfal — Frontend Developer",
+        content: "Aradea Atfal — Fullstack Developer",
       },
       {
         name: "twitter:description",

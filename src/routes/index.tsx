@@ -41,16 +41,16 @@ export const Route = createFileRoute("/")({
             {
               name: "description",
               content:
-                "Aradea Atfal is a frontend developer creating accessible, responsive, and performant digital experiences.",
+                "Aradea Atfal is a fullstack developer with deep frontend expertise, creating accessible, responsive, and performant digital experiences.",
             },
             {
               property: "og:title",
-              content: "Aradea Atfal — Frontend Developer",
+              content: "Aradea Atfal — Fullstack Developer",
             },
             {
               property: "og:description",
               content:
-                "Accessible interfaces, thoughtful interaction, and dependable frontend engineering.",
+                "Accessible interfaces, thoughtful interaction, and dependable fullstack engineering with deep frontend expertise.",
             },
             { property: "og:url", content: siteUrl },
           ],
