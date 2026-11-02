@@ -1,74 +1,12 @@
 {
   "name": "atfal-portfolio",
-  "version": "0.1.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@10.13.1",
-  "engines": {
-    "node": ">=22.12.0"
-  },
   "scripts": {
-    "dev": "vite dev --port 3000",
-    "build": "pnpm prisma:generate && vite build",
-    "start": "node --env-file-if-exists=.env.local .output/server/index.mjs",
-    "preview": "vite preview",
-    "generate-routes": "tsr generate",
-    "lint": "eslint .",
-    "lint:fix": "eslint --fix",
-    "format": "prettier --write .",
-    "format:check": "prettier --check .",
-    "optimize-images": "node scripts/optimize-images.mjs",
-    "prisma:generate": "prisma generate",
-    "prisma:migrate": "node --env-file-if-exists=.env.local ./node_modules/prisma/build/index.js migrate dev",
-    "prisma:migrate:deploy": "node --env-file-if-exists=.env.local ./node_modules/prisma/build/index.js migrate deploy",
-    "prisma:validate": "node --env-file-if-exists=.env.local ./node_modules/prisma/build/index.js validate",
-    "typecheck": "tsc --noEmit"
+    "dev": "pnpm -r --parallel --filter './apps/*' dev",
+    "build": "pnpm -r --filter './apps/*' build",
+    "check": "pnpm -r --if-present typecheck"
   },
-  "dependencies": {
-    "@fontsource-variable/noto-serif-jp": "^5.2.8",
-    "@prisma/client": "^6.19.0",
-    "@tanstack/react-query": "5.101.4",
-    "@tanstack/react-router": "1.170.18",
-    "@tanstack/react-router-ssr-query": "1.167.1",
-    "@tanstack/react-start": "1.168.32",
-    "lucide-react": "^1.21.0",
-    "nitro": "3.0.260610-beta",
-    "react": "^19.2.0",
-    "react-dom": "^19.2.0"
-  },
-  "devDependencies": {
-    "@eslint/js": "^9.39.2",
-    "@tailwindcss/vite": "^4.1.18",
-    "@tanstack/eslint-plugin-query": "5.101.4",
-    "@tanstack/eslint-plugin-router": "1.162.0",
-    "@tanstack/react-query-devtools": "5.101.4",
-    "@tanstack/react-router-devtools": "1.167.0",
-    "@tanstack/router-cli": "1.167.21",
-    "@types/node": "^22.10.2",
-    "@types/react": "^19.2.0",
-    "@types/react-dom": "^19.2.0",
-    "@vitejs/plugin-react": "^6.0.1",
-    "eslint": "^9",
-    "eslint-config-prettier": "^10.1.8",
-    "eslint-plugin-prettier": "^5.5.6",
-    "eslint-plugin-react-hooks": "^7.0.1",
-    "eslint-plugin-react-refresh": "^0.4.26",
-    "prettier": "^3.8.4",
-    "prettier-plugin-tailwindcss": "^0.8.0",
-    "prisma": "^6.19.0",
-    "sharp": "^0.35.3",
-    "tailwindcss": "^4",
-    "typescript": "^6.0.2",
-    "typescript-eslint": "^8.53.1",
-    "vite": "^8.0.0"
-  },
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "@prisma/client",
-      "@prisma/engines",
-      "esbuild",
-      "prisma",
-      "sharp"
-    ]
-  }
+  "license": "ISC",
+  "packageManager": "pnpm@10.13.1"
 }
