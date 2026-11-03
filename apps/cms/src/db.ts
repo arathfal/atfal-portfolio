@@ -1,13 +1,15 @@
 import { neon } from '@neondatabase/serverless'
 
-let client: ReturnType<typeof neon>
+let client: ReturnType<typeof neon> | undefined
 
-export async function getClient() {
-  if (!process.env.DATABASE_URL) {
-    return undefined
+export function getClient() {
+  const databaseUrl = process.env.DATABASE_URL
+
+  if (!databaseUrl) {
+    throw new Error('DATABASE_URL is not configured')
   }
-  if (!client) {
-    client = await neon(process.env.DATABASE_URL!)
-  }
+
+  client ??= neon(databaseUrl)
+
   return client
 }
