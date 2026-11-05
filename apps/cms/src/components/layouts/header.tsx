@@ -27,7 +27,7 @@ export default function Header() {
             className="nav-link"
             activeProps={{ className: 'nav-link is-active' }}
           >
-            Content
+            Projects
           </Link>
 
           <Link
@@ -35,7 +35,7 @@ export default function Header() {
             className="nav-link"
             activeProps={{ className: 'nav-link is-active' }}
           >
-            Content
+            Experiences
           </Link>
         </div>
 
