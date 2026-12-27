@@ -1,0 +1,51 @@
+---
+import '../../styles/global.css'
+import { Footer, Header, ThemeToogle } from '@repo/ui/layouts'
+
+interface Props {
+  title: string
+  description: string
+  canonical?: URL
+  image?: URL
+  ogType?: 'website' | 'article'
+}
+
+const { title, description, canonical, image, ogType = 'website' } = Astro.props
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" href="data:," />
+    <title>Aradea Atfal Risdianto - {title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={`Aradea Atfal Risdianto - ${title}`} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    {canonical && <link rel="canonical" href={canonical} />}
+    {canonical && <meta property="og:url" content={canonical} />}
+    {image && <meta property="og:image" content={image} />}
+    <meta
+      name="twitter:card"
+      content={image ? 'summary_large_image' : 'summary'}
+    />
+    <link rel="icon" type="image/png" href="/images/Black Logo.png" />
+  </head>
+  <body class="flex min-h-dvh flex-col">
+    <Header
+      currentPath={Astro.url.pathname}
+      items={[
+        { label: 'About', href: '/about' },
+        { label: 'Projects', href: '/projects' },
+        { label: 'Career', href: '/career' },
+      ]}
+    >
+      <ThemeToogle client:load />
+    </Header>
+    <main class="page-wrap flex-1 py-10">
+      <slot />
+    </main>
+    <Footer />
+  </body>
+</html>

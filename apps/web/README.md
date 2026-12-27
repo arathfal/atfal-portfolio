@@ -1,5 +1,10 @@
 # Astro Starter Kit: Minimal
 
+Styles import the shared theme from `@repo/ui/styles.css` in `packages/ui`.
+Prettier and the Tailwind Vite plugin are installed at the workspace root.
+Run `pnpm format` or `pnpm format:check` here for this app, or at the workspace
+root for all apps and packages. All packages use the root Prettier configuration.
+
 ```sh
 pnpm create astro@latest -- --template minimal
 ```
@@ -29,9 +34,9 @@ Any static assets, like images, can be placed in the `public/` directory.
 
 All commands are run from the root of the project, from a terminal:
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `pnpm install`             | Installs dependencies                            |
+| Command                | Action                                           |
+| :--------------------- | :----------------------------------------------- |
+| `pnpm install`         | Installs dependencies                            |
 | `pnpm dev`             | Starts local dev server at `localhost:4321`      |
 | `pnpm build`           | Build your production site to `./dist/`          |
 | `pnpm preview`         | Preview your build locally, before deploying     |
