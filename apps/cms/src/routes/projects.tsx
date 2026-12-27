@@ -1,14 +1,6 @@
-import ProjectManager from '@/components/project/project-manager'
 import { createFileRoute } from '@tanstack/react-router'
+import { ProjectsPage } from '@/pages/projects-page'
 
 export const Route = createFileRoute('/projects')({
-  component: ProjectListPage,
+  component: ProjectsPage,
 })
-
-function ProjectListPage() {
-  return (
-    <main className="page-wrap py-10">
-      <ProjectManager />
-    </main>
-  )
-}

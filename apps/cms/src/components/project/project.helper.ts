@@ -1,4 +1,4 @@
-import type { Project } from '@contracts'
+import type { Project } from '@/types'
 
 export type CMSProject = Project & {
   thumbnailPublicId: string | null

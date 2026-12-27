@@ -12,6 +12,7 @@ import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
 import { Route as ContentRouteImport } from './routes/content'
 import { Route as ExperiencesRouteImport } from './routes/experiences'
+import { Route as LoginRouteImport } from './routes/login'
 import { Route as ProjectsRouteImport } from './routes/projects'
 import { Route as ApiCareerRouteImport } from './routes/api/career'
 import { Route as ApiHealthRouteImport } from './routes/api/health'
@@ -30,6 +31,11 @@ const ContentRoute = ContentRouteImport.update({
 const ExperiencesRoute = ExperiencesRouteImport.update({
   id: '/experiences',
   path: '/experiences',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const LoginRoute = LoginRouteImport.update({
+  id: '/login',
+  path: '/login',
   getParentRoute: () => rootRouteImport,
 } as any)
 const ProjectsRoute = ProjectsRouteImport.update({
@@ -57,6 +63,7 @@ export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
   '/content': typeof ContentRoute
   '/experiences': typeof ExperiencesRoute
+  '/login': typeof LoginRoute
   '/projects': typeof ProjectsRoute
   '/api/career': typeof ApiCareerRoute
   '/api/health': typeof ApiHealthRoute
@@ -66,6 +73,7 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/content': typeof ContentRoute
   '/experiences': typeof ExperiencesRoute
+  '/login': typeof LoginRoute
   '/projects': typeof ProjectsRoute
   '/api/career': typeof ApiCareerRoute
   '/api/health': typeof ApiHealthRoute
@@ -76,6 +84,7 @@ export interface FileRoutesById {
   '/': typeof IndexRoute
   '/content': typeof ContentRoute
   '/experiences': typeof ExperiencesRoute
+  '/login': typeof LoginRoute
   '/projects': typeof ProjectsRoute
   '/api/career': typeof ApiCareerRoute
   '/api/health': typeof ApiHealthRoute
@@ -87,6 +96,7 @@ export interface FileRouteTypes {
     | '/'
     | '/content'
     | '/experiences'
+    | '/login'
     | '/projects'
     | '/api/career'
     | '/api/health'
@@ -96,6 +106,7 @@ export interface FileRouteTypes {
     | '/'
     | '/content'
     | '/experiences'
+    | '/login'
     | '/projects'
     | '/api/career'
     | '/api/health'
@@ -105,6 +116,7 @@ export interface FileRouteTypes {
     | '/'
     | '/content'
     | '/experiences'
+    | '/login'
     | '/projects'
     | '/api/career'
     | '/api/health'
@@ -115,6 +127,7 @@ export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
   ContentRoute: typeof ContentRoute
   ExperiencesRoute: typeof ExperiencesRoute
+  LoginRoute: typeof LoginRoute
   ProjectsRoute: typeof ProjectsRoute
   ApiCareerRoute: typeof ApiCareerRoute
   ApiHealthRoute: typeof ApiHealthRoute
@@ -142,6 +155,13 @@ declare module '@tanstack/react-router' {
       path: '/experiences'
       fullPath: '/experiences'
       preLoaderRoute: typeof ExperiencesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/login': {
+      id: '/login'
+      path: '/login'
+      fullPath: '/login'
+      preLoaderRoute: typeof LoginRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/projects': {
@@ -179,6 +199,7 @@ const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
   ContentRoute: ContentRoute,
   ExperiencesRoute: ExperiencesRoute,
+  LoginRoute: LoginRoute,
   ProjectsRoute: ProjectsRoute,
   ApiCareerRoute: ApiCareerRoute,
   ApiHealthRoute: ApiHealthRoute,

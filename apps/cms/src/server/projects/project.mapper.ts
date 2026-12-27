@@ -1,5 +1,5 @@
 import type { projects } from '@/db/schema'
-import type { Project } from '@contracts'
+import type { Project } from '@/types'
 
 type ProjectSchema = typeof projects.$inferSelect
 

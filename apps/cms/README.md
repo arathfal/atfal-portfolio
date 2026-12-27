@@ -19,28 +19,25 @@ pnpm build
 
 ## Styling
 
-This project uses [Tailwind CSS](https://tailwindcss.com/) for styling.
-
-### Removing Tailwind CSS
-
-If you prefer not to use Tailwind CSS:
-
-1. Remove the demo pages in `src/routes/demo/`
-2. Replace the Tailwind import in `src/styles.css` with your own styles
-3. Remove `tailwindcss()` from the plugins array in `vite.config.ts`
-4. Remove `@tailwindcss/vite` and `tailwindcss` from `package.json`
+Tailwind CSS and the shared theme come from `@repo/ui/styles.css` in
+`packages/ui`. Keep CMS-specific styles in `src/styles.css`. The Tailwind Vite
+plugin is installed at the workspace root; its version is set in
+`pnpm-workspace.yaml`.
 
 ## Linting & Formatting
 
-
 This project uses [eslint](https://eslint.org/) and [prettier](https://prettier.io/) for linting and formatting. Eslint is configured using [tanstack/eslint-config](https://tanstack.com/config/latest/docs/eslint). The following scripts are available:
+
+Prettier and its Astro/Tailwind plugins are installed once at the workspace root.
+All packages use the root `prettier.config.mjs` and `.prettierignore`. Run
+`pnpm format` or `pnpm format:check` at the root for the whole workspace, or in
+this app to format/check only the CMS. Formatting does not run ESLint fixes.
 
 ```bash
 pnpm lint
 pnpm format
 pnpm check
 ```
-
 
 ## Deploy with Nitro
 
@@ -55,7 +52,6 @@ The build output is a self-contained Node server. To deploy, push the `dist/` di
 
 For host-specific presets (Vercel, Netlify, Cloudflare, AWS Lambda, etc.) and tuning, see https://v3.nitro.build/deploy.
 
-
 ## Setting up Neon
 
 When running the `dev` command, `vite-plugin-neon-new` will identify there is not a database setup. It will then create and seed a claimable database.
@@ -64,8 +60,6 @@ It is the same process as [Neon Launchpad](https://neon.new).
 
 > [!IMPORTANT]  
 > Claimable databases expire in 72 hours.
-
-
 
 ## Routing
 
@@ -84,7 +78,7 @@ Now that you have two routes you can use a `Link` component to navigate between 
 To use SPA (Single Page Application) navigation you will need to import the `Link` component from `@tanstack/react-router`.
 
 ```tsx
-import { Link } from "@tanstack/react-router";
+import { Link } from '@tanstack/react-router'
 ```
 
 Then anywhere in your JSX you can use it like so:
@@ -152,11 +146,11 @@ const getServerTime = createServerFn({
 // Use in a component
 function MyComponent() {
   const [time, setTime] = useState('')
-  
+
   useEffect(() => {
     getServerTime().then(setTime)
   }, [])
-  
+
   return <div>Server time: {time}</div>
 }
 ```
@@ -209,11 +203,9 @@ function PeopleComponent() {
 
 Loaders simplify your data fetching logic dramatically. Check out more information in the [Loader documentation](https://tanstack.com/router/latest/docs/framework/react/guide/data-loading#loader-parameters).
 
-
 # Demo files
 
 Files prefixed with `demo` can be safely deleted. They are there to provide a starting point for you to play around with the features you've installed.
-
 
 # Learn More
 

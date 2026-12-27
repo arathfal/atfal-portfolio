@@ -1,9 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router'
+import { ContentPage } from '@/pages/content-page'
 
 export const Route = createFileRoute('/content')({
-  component: RouteComponent,
+  component: ContentPage,
 })
-
-function RouteComponent() {
-  return <div>Hello "/content"!</div>
-}

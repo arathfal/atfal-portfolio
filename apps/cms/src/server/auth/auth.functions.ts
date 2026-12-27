@@ -1,5 +1,8 @@
 import { createServerFn } from '@tanstack/react-start'
-import { setResponseHeaders } from '@tanstack/react-start/server'
+import {
+  setResponseHeaders,
+  setResponseStatus,
+} from '@tanstack/react-start/server'
 import {
   createSession,
   hasSession,
@@ -29,8 +32,10 @@ export const login = createServerFn({ method: 'POST' })
   })
   .handler(async ({ data }) => {
     setResponseHeaders(new Headers({ 'Cache-Control': 'private, no-store' }))
-    if (!verifyCredentials(data.username, data.password))
-      throw new Error('Invalid credentials.')
+    if (!verifyCredentials(data.username, data.password)) {
+      setResponseStatus(401)
+      return { success: false }
+    }
     setSessionCookie(await createSession(data.username))
     return { success: true }
   })

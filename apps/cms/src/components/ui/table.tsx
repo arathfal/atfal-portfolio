@@ -2,13 +2,17 @@
 
 import type { ReactNode } from 'react'
 import {
+  columnSizingFeature,
   createColumnHelper,
   tableFeatures,
   useTable,
 } from '@tanstack/react-table'
 import type { ColumnDef } from '@tanstack/react-table'
+import cn from '@repo/utils/cn'
 
-const features = tableFeatures({})
+const features = tableFeatures({
+  columnSizingFeature,
+})
 
 export type AppTableFeatures = typeof features
 
@@ -69,6 +73,11 @@ export function DataTable<TData extends object>({
       columns,
       data,
       getRowId,
+      defaultColumn: {
+        size: 150,
+        minSize: 80,
+        maxSize: 600,
+      },
     },
     (state) => state,
   )
@@ -80,21 +89,24 @@ export function DataTable<TData extends object>({
     <div
       className={
         className ??
-        'w-full overflow-x-auto border border-border-input rounded-lg'
+        'w-full overflow-x-auto rounded-xs border border-border bg-panel'
       }
     >
-      <table className={tableClassName ?? 'w-full text-left text-sm'}>
+      <table
+        className={tableClassName ?? 'w-full table-fixed text-left text-sm'}
+      >
         <thead>
           {table.getHeaderGroups().map((headerGroup) => (
             <tr
               key={headerGroup.id}
-              className="bg-header border-b border-border-input divide-x divide-border-input"
+              className="divide-x divide-border/50 border-b border-border/50 bg-panel-strong"
             >
               {headerGroup.headers.map((header) => (
                 <th
                   key={header.id}
                   colSpan={header.colSpan}
-                  className="px-4 py-2 font-bold text-ink-secondary"
+                  style={{ width: header.getSize() }}
+                  className="px-4 py-2 text-xs font-bold tracking-wide text-ink-secondary uppercase"
                 >
                   {header.isPlaceholder ? null : (
                     <table.FlexRender header={header} />
@@ -116,17 +128,21 @@ export function DataTable<TData extends object>({
             rows.map((row) => (
               <tr
                 key={row.id}
-                className={
-                  onRowClick
-                    ? 'cursor-pointer not-last:border-b hover:bg-black/5'
-                    : 'border-b'
-                }
+                className={cn('divide-x divide-border/50', {
+                  'cursor-pointer border-border not-last:border-b hover:bg-primary-muted':
+                    onRowClick,
+                  'border-border not-last:border-b': !onRowClick,
+                })}
                 onClick={
                   onRowClick ? () => onRowClick(row.original) : undefined
                 }
               >
                 {row.getAllCells().map((cell) => (
-                  <td key={cell.id} className="px-3 py-2">
+                  <td
+                    key={cell.id}
+                    style={{ width: cell.column.getSize() }}
+                    className="px-3 py-2 align-top"
+                  >
                     <table.FlexRender cell={cell} />
                   </td>
                 ))}

@@ -3,11 +3,12 @@ import ThemeToggle from './theme-toggle'
 
 export default function Header() {
   return (
-    <header className="sticky top-0 z-50 border-b border-border bg-header px-4 backdrop-blur-lg">
-      <nav className="page-wrap flex flex-wrap items-center justify-between gap-x-3 gap-y-2 py-3 sm:py-4">
-        <div className="order-3 flex w-full flex-wrap items-center gap-x-4 gap-y-1 pb-1 text-sm font-semibold sm:order-0 sm:w-auto sm:flex-nowrap sm:pb-0">
+    <header className="sticky top-0 z-50 border-b border-border bg-header shadow-md shadow-shadow backdrop-blur-lg">
+      <nav className="page-wrap flex flex-wrap items-center justify-between gap-2 py-2 sm:py-3">
+        <div className="flex flex-wrap items-center gap-x-2 sm:gap-x-4">
           <Link
             to="/"
+            activeOptions={{ exact: true }}
             className="nav-link"
             activeProps={{ className: 'nav-link is-active' }}
           >
