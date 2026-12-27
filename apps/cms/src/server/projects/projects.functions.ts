@@ -63,3 +63,17 @@ export const deleteProject = createServerFn({ method: 'POST' })
     await requireSession()
     return loadData('Deleting project', () => projects.deleteProject(data))
   })
+
+export const setProjectFeatured = createServerFn({ method: 'POST' })
+  .validator((input: unknown) => {
+    if (!isRecord(input) || typeof input.featured !== 'boolean') {
+      throw new Error('Featured must be a boolean.')
+    }
+    return { id: validateId(input.id), featured: input.featured }
+  })
+  .handler(async ({ data }) => {
+    await requireSession()
+    return loadData('Updating featured projects', () =>
+      projects.setProjectFeatured(data.id, data.featured),
+    )
+  })

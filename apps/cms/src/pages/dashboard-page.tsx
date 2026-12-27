@@ -1,5 +1,6 @@
 import { useSuspenseQueries } from '@tanstack/react-query'
 import { Link } from '@tanstack/react-router'
+import { formatExperienceDate } from '@/components/experience/experience-date'
 import { ProjectStatus } from '@/components/project/project-badges'
 import {
   experiencesQuery,
@@ -112,7 +113,7 @@ export function DashboardPage() {
                     <p className="text-xs text-ink-secondary">
                       {experience.company} <span aria-hidden="true">·</span>{' '}
                       <time dateTime={experience.startDate}>
-                        {dateFormat.format(new Date(experience.startDate))}
+                        {formatExperienceDate(experience.startDate)}
                       </time>
                     </p>
                   </div>

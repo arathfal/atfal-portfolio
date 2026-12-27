@@ -1,5 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query'
 import { Input } from '@/components/ui/input'
+import { Checkbox } from '@/components/ui/checkbox'
 import { RecordDialog } from '@/components/ui/record-dialog'
 import { projectsQuery } from '@/integrations/tanstack-query/cms-queries'
 import {
@@ -118,7 +119,6 @@ export function ProjectDialog({
               : parseTechStackInput(techStack),
           demoUrl: form.get('demoUrl'),
           repoUrl: form.get('repoUrl'),
-          featured: form.has('featured'),
           status: form.has('status'),
         }
 
@@ -167,24 +167,11 @@ export function ProjectDialog({
         type="url"
         defaultValue={record?.repoUrl ?? ''}
       />
-      <div className="flex flex-wrap gap-4 text-sm">
-        <label className="flex items-center gap-2">
-          <input
-            type="checkbox"
-            name="status"
-            defaultChecked={record?.status ?? true}
-          />{' '}
-          Active
-        </label>
-        <label className="flex items-center gap-2">
-          <input
-            type="checkbox"
-            name="featured"
-            defaultChecked={record?.featured}
-          />{' '}
-          Featured
-        </label>
-      </div>
+      <Checkbox
+        label="Active"
+        name="status"
+        defaultChecked={record?.status ?? true}
+      />
     </RecordDialog>
   )
 }

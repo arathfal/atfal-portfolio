@@ -1,20 +1,77 @@
 import '@tanstack/react-start/server-only'
 
 import { notFound } from '@tanstack/react-router'
-import { desc, eq } from 'drizzle-orm'
+import { desc, eq, inArray, sql } from 'drizzle-orm'
 import { db } from '@/db/index'
 import { projects } from '@/db/schema'
 import { toCMSProject, toPublicProject } from './project.mapper'
 import { deleteCloudinaryImage } from '../uploads/cloudinary.server'
 import type { ProjectInput } from './project.validation'
 
+const featuredLimit = 3
+const newestFeaturedFirst = [
+  sql`${projects.featuredOrder} desc nulls last`,
+  desc(projects.createdAt),
+  desc(projects.id),
+] as const
+
 export async function listProjects(featured?: boolean) {
+  if (featured) {
+    const rows = await db
+      .select()
+      .from(projects)
+      .where(eq(projects.featured, true))
+      .orderBy(...newestFeaturedFirst)
+      .limit(featuredLimit)
+    return rows.reverse().map(toPublicProject)
+  }
   const rows = await db
     .select()
     .from(projects)
-    .where(featured ? eq(projects.featured, true) : undefined)
     .orderBy(desc(projects.createdAt))
   return rows.map(toPublicProject)
+}
+
+export async function setProjectFeatured(id: number, featured: boolean) {
+  await db.transaction(async (tx) => {
+    // Serialize changes to the queue before reading its current order.
+    await tx.execute(sql`lock table ${projects} in share row exclusive mode`)
+    const [project] = await tx
+      .select({ featured: projects.featured })
+      .from(projects)
+      .where(eq(projects.id, id))
+    if (!project) throw notFound({ data: 'Project not found.' })
+
+    if (project.featured !== featured) {
+      await tx
+        .update(projects)
+        .set({
+          featured,
+          featuredOrder: featured
+            ? sql`(select coalesce(max(featured_order), 0) + 1 from ${projects})`
+            : null,
+        })
+        .where(eq(projects.id, id))
+    }
+
+    const overflow = await tx
+      .select({ id: projects.id })
+      .from(projects)
+      .where(eq(projects.featured, true))
+      .orderBy(...newestFeaturedFirst)
+      .offset(featuredLimit)
+    if (overflow.length) {
+      await tx
+        .update(projects)
+        .set({ featured: false, featuredOrder: null })
+        .where(
+          inArray(
+            projects.id,
+            overflow.map(({ id }) => id),
+          ),
+        )
+    }
+  })
 }
 
 export async function listCMSProjects() {

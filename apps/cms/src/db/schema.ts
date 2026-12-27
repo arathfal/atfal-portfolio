@@ -1,6 +1,7 @@
 import {
   boolean,
   index,
+  integer,
   pgEnum,
   pgTable,
   serial,
@@ -25,6 +26,7 @@ export const projects = pgTable(
     demoUrl: text('demo_url'),
     repoUrl: text('repo_url'),
     featured: boolean().notNull().default(false),
+    featuredOrder: integer('featured_order'),
     status: boolean().notNull().default(true),
     createdAt: timestamp('created_at', {
       precision: 3,

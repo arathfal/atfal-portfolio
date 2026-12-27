@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react'
 import { useSuspenseQuery } from '@tanstack/react-query'
 import { ExperienceDialog } from '@/components/experience/experience-dialog'
+import { formatExperienceDate } from '@/components/experience/experience-date'
 import { Button } from '@/components/ui/button'
 import { RecordActions } from '@/components/ui/record-actions'
 import { createTableColumnHelper, DataTable } from '@/components/ui/table'
@@ -23,8 +24,8 @@ const experienceColumns = columnHelper.columns([
     size: 190,
     cell: ({ row: { original } }) => (
       <span>
-        {original.startDate.slice(0, 10)} –{' '}
-        {original.endDate?.slice(0, 10) ?? 'Present'}
+        {formatExperienceDate(original.startDate)} –{' '}
+        {original.endDate ? formatExperienceDate(original.endDate) : 'Present'}
       </span>
     ),
   }),

@@ -41,6 +41,10 @@ pnpm check
 
 ## Deploy with Nitro
 
+For an existing portfolio database, apply `sql/featured-order.sql` before
+deploying this version. It adds the featured queue column and unfeatures older
+entries if more than three are selected. Project rows are preserved.
+
 This project uses Nitro as a generic server adapter, so it can run on any Node-compatible host.
 
 ```bash

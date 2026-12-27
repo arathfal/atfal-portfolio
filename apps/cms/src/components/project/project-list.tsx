@@ -1,4 +1,7 @@
 import { useMemo } from 'react'
+import { useMutation, useQueryClient } from '@tanstack/react-query'
+import { projectsQuery } from '@/integrations/tanstack-query/cms-queries'
+import { setProjectFeatured } from '@/server/projects/projects.functions'
 import { createTableColumnHelper, DataTable } from '../ui/table'
 import { RecordActions } from '../ui/record-actions'
 import { ProjectStatus, ProjectTechStack } from './project-badges'
@@ -8,11 +11,6 @@ import type { CMSProject } from './project.helper'
 const columnHelper = createTableColumnHelper<CMSProject>()
 
 const projectColumns = columnHelper.columns([
-  columnHelper.accessor('title', {
-    header: 'Title',
-    size: 100,
-    cell: (info) => <p className="inline-block shrink-0">{info.getValue()}</p>,
-  }),
   columnHelper.accessor('description', { header: 'Description', size: 270 }),
   columnHelper.accessor('techStack', {
     header: 'Tech Stack',
@@ -56,8 +54,39 @@ interface IProjectListProps {
 }
 
 export default function ProjectList({ data, onAction }: IProjectListProps) {
+  const queryClient = useQueryClient()
+  const { mutate, isPending, isError } = useMutation({
+    mutationFn: (project: CMSProject) =>
+      setProjectFeatured({
+        data: { id: project.id, featured: !project.featured },
+      }),
+    onSuccess: () =>
+      queryClient.invalidateQueries({ queryKey: projectsQuery.queryKey }),
+  })
   const columns = useMemo(
     () => [
+      columnHelper.accessor('title', {
+        header: 'Title',
+        size: 140,
+        cell: ({ row: { original } }) => (
+          <div className="flex items-center gap-2">
+            <button
+              type="button"
+              aria-label={`Featured: ${original.title}`}
+              aria-pressed={original.featured}
+              title={
+                original.featured ? 'Remove from featured' : 'Add to featured'
+              }
+              disabled={isPending}
+              onClick={() => mutate(original)}
+              className="grid size-9 shrink-0 place-items-center rounded-sm text-lg text-ink-muted hover:bg-primary-muted disabled:opacity-60 aria-pressed:text-lemon"
+            >
+              <span aria-hidden="true">{original.featured ? '★' : '☆'}</span>
+            </button>
+            <span>{original.title}</span>
+          </div>
+        ),
+      }),
       ...projectColumns,
       columnHelper.display({
         id: 'actions',
@@ -71,15 +100,22 @@ export default function ProjectList({ data, onAction }: IProjectListProps) {
         ),
       }),
     ],
-    [onAction],
+    [isPending, mutate, onAction],
   )
 
   return (
-    <DataTable
-      columns={columns}
-      data={data}
-      getRowId={(row) => String(row.id)}
-      emptyMessage="No projects yet."
-    />
+    <>
+      {isError && (
+        <p role="alert" className="mb-3 text-sm text-ruby">
+          Could not update featured projects. Please try again.
+        </p>
+      )}
+      <DataTable
+        columns={columns}
+        data={data}
+        getRowId={(row) => String(row.id)}
+        emptyMessage="No projects yet."
+      />
+    </>
   )
 }

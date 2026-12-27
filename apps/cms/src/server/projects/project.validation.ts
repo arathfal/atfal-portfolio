@@ -9,7 +9,6 @@ export type ProjectInput = {
   techStack: string[]
   demoUrl: string | null
   repoUrl: string | null
-  featured: boolean
   status: boolean
 }
 
@@ -61,10 +60,6 @@ export function validateProjectInput(
   const repoUrl = optionalUrl(value.repoUrl, 'Repository URL')
   if (!repoUrl.success) return repoUrl
 
-  if (typeof value.featured !== 'boolean') {
-    return { success: false, error: 'Featured must be a boolean.' }
-  }
-
   if (typeof value.status !== 'boolean') {
     return { success: false, error: 'Status must be a boolean.' }
   }
@@ -91,7 +86,6 @@ export function validateProjectInput(
       techStack: value.techStack.map((item) => item.trim()),
       demoUrl: demoUrl.data,
       repoUrl: repoUrl.data,
-      featured: value.featured,
       status: value.status,
     },
   }

@@ -16,6 +16,10 @@ import {
 import { toPublicExperience } from './experiences/experience.mapper'
 import { validateProjectInput } from './projects/project.validation'
 import { validateExperienceInput } from './experiences/experience.validation'
+import {
+  formatExperienceDate,
+  parseExperienceDate,
+} from '@/components/experience/experience-date'
 
 test('public project query follows reference filtering; missing deletes return not-found', async () => {
   process.env.DATABASE_URL = 'postgresql://offline:offline@127.0.0.1:1/offline'
@@ -81,6 +85,7 @@ test('project DTO preserves creation time and excludes private metadata', () => 
     demoUrl: null,
     repoUrl: null,
     featured: false,
+    featuredOrder: null,
     status: false,
     createdAt: new Date('2025-01-01T00:00:00Z'),
     updatedAt: new Date('2026-01-01T00:00:00Z'),
@@ -128,13 +133,15 @@ test('project writes reject invalid external payloads and normalize accepted fie
     description: ' Description ',
     thumbnail: '/image.png',
     techStack: [' TypeScript '],
-    featured: false,
     status: true,
   }
   const parsed = validateProjectInput(input)
   assert.ok(parsed.success)
   assert.equal(parsed.data.title, 'Project')
   assert.deepEqual(parsed.data.techStack, ['TypeScript'])
+  const legacy = validateProjectInput({ ...input, featured: true })
+  assert.ok(legacy.success)
+  assert.equal('featured' in legacy.data, false)
   for (const invalid of [
     null,
     [],
@@ -168,4 +175,13 @@ test('experience writes reject invalid dates and normalize current employment', 
   assert.ok(parsed.success)
   assert.equal(parsed.data.endDate, null)
   assert.ok(parsed.data.startDate instanceof Date)
+})
+
+test('experience date fields use DD MM YYYY and reject impossible dates', () => {
+  assert.equal(formatExperienceDate('2024-02-29T00:00:00.000Z'), '29 02 2024')
+  assert.equal(parseExperienceDate('29 02 2024', 'Start date'), '2024-02-29')
+  assert.throws(
+    () => parseExperienceDate('29 02 2025', 'Start date'),
+    /DD MM YYYY/,
+  )
 })
