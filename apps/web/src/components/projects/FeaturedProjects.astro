@@ -1,0 +1,45 @@
+---
+import cn from '@repo/utils/cn'
+import ProjectThumbnail from './ProjectThumbnail.astro'
+import type { Project } from '../../types'
+
+interface Props {
+  projects: Project[]
+}
+
+const { projects } = Astro.props
+---
+
+{projects.length > 0 && (
+  <section aria-labelledby="featured-projects">
+    <h2 id="featured-projects" class="section-title">
+      Featured projects
+    </h2>
+    <div class="grid gap-4 min-[721px]:grid-cols-3">
+      {projects.slice(0, 3).map((project) => (
+        <a
+          class={cn(
+            'portfolio-panel overflow-hidden',
+            'hover:border-[#9adaff] hover:shadow-[0_0_14px_#4588cc66]',
+          )}
+          href={'/projects#project-' + project.id}
+        >
+          <ProjectThumbnail
+            src={project.thumbnail}
+            alt=""
+            sizes="(max-width: 720px) 92vw, (max-width: 1217px) calc((92vw - 32px) / 3), 361px"
+          />
+          <span
+            class={cn(
+              'flex justify-between gap-2',
+              'bg-linear-[transparent,#060c12f5] px-4.5 py-4',
+              'font-portfolio-serif text-[22px] tracking-[.06em] text-white',
+            )}
+          >
+            {project.title} <span aria-hidden="true">→</span>
+          </span>
+        </a>
+      ))}
+    </div>
+  </section>
+)}

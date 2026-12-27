@@ -1,0 +1,38 @@
+---
+import cn from '@repo/utils/cn'
+import { Image } from 'astro:assets'
+import profile from '../../assets/profile.png'
+import SocialLinks from './SocialLinks.astro'
+---
+
+<section class="flex items-center gap-[5%] max-[721px]:block">
+  <div
+    class={cn(
+      'portfolio-panel shrink-0 basis-[22%]',
+      'bg-[radial-gradient(ellipse_at_top,#53738b,#131f2b_80%)]',
+      'outline-offset-[-7px] outline outline-[#b6c8cf55]',
+      'max-[721px]:hidden',
+    )}
+  >
+    <Image
+      class="block h-auto w-full"
+      src={profile}
+      alt="Aradea Atfal Risdianto"
+      widths={[160, 240, 320, 400]}
+      sizes="(max-width: 1217px) 20vw, 246px"
+      format="webp"
+      quality={90}
+    />
+  </div>
+  <div>
+    <small class="text-[#a2ccec] tracking-[.06em]">
+      Software Engineer &nbsp; / &nbsp; Mojokerto, Indonesia
+    </small>
+    <h1 class="page-title mt-2">Aradea Atfal Risdianto</h1>
+    <p class="mt-3 max-w-[62ch] text-[#c1ccd3]">
+      I turn complex product ideas into accessible interfaces with careful
+      interaction, resilient code, and just enough personality.
+    </p>
+    <SocialLinks />
+  </div>
+</section>

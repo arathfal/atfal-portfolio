@@ -1,0 +1,25 @@
+---
+import ProjectCard from './ProjectCard.astro'
+import type { Project } from '../../types'
+
+interface Props {
+  projects: Project[]
+}
+
+const { projects } = Astro.props
+---
+
+<section aria-label="Project list" class="mt-8 grid gap-6 sm:grid-cols-2">
+  {projects.map((project, index) => (
+    <ProjectCard project={project} priority={index < 2} />
+  ))}
+</section>
+{projects.length === 0 && (
+  <p class="text-[#c1ccd3]">No projects to show yet.</p>
+)}
+<span role="status" data-project-status class="sr-only"></span>
+
+<script>
+  import { enableProjectInteractions } from './project-interactions'
+  enableProjectInteractions()
+</script>

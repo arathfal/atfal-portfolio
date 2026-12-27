@@ -1,0 +1,37 @@
+---
+import cn from '@repo/utils/cn'
+const skills = [
+  ['TS', 'TypeScript', '#377bba'],
+  ['⚛', 'React', '#26859c'],
+  ['Go', 'Go', '#33889a'],
+  ['PG', 'PostgreSQL', '#506baa'],
+  ['JS', 'JavaScript', '#b88633'],
+  ['N', 'Next.js', '#646a77'],
+]
+---
+
+<h2 class="section-title">Tech stack</h2>
+<div class="grid grid-cols-2 gap-2.5 min-[721px]:grid-cols-3 min-[981px]:grid-cols-6">
+  {skills.map(([icon, name, color]) => (
+    <div
+      class={cn(
+        'portfolio-panel flex items-center gap-1.5 p-1.5 text-xs',
+        'min-[721px]:gap-2.5 min-[721px]:text-sm',
+      )}
+      style={'--color:' + color}
+    >
+      <b
+        class={cn(
+          'grid size-10 shrink-0 place-items-center',
+          'border-b-2 border-(--color)',
+          'bg-[linear-gradient(135deg,var(--color),#080e16)]',
+          'font-portfolio-serif text-lg',
+        )}
+        aria-hidden="true"
+      >
+        {icon}
+      </b>
+      {name}
+    </div>
+  ))}
+</div>

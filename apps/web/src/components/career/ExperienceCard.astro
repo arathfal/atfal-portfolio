@@ -1,0 +1,84 @@
+---
+import cn from '@repo/utils/cn'
+import dayjs from '@repo/utils/dayjs'
+import { ResponsiveImage } from '@repo/ui/components'
+import type { Experience } from '../../types'
+
+interface Props {
+  experience: Experience
+  first: boolean
+}
+
+const { experience, first } = Astro.props
+const { role, company, logo, startDate, endDate, current, description } =
+  experience
+const initials = company
+  .trim()
+  .split(/\s+/u)
+  .slice(0, 2)
+  .map((word) => word[0])
+  .join('')
+const start = dayjs(startDate).format('DD MMM YYYY')
+const end = current
+  ? 'Current'
+  : endDate && dayjs(endDate).format('DD MMM YYYY')
+---
+
+<details class="portfolio-panel group mb-4" open={current || first}>
+  <summary
+    class={cn(
+      'flex cursor-pointer items-center gap-4 p-6',
+      'hover:bg-[#aacaff0b]',
+      'max-[561px]:flex-wrap max-[561px]:gap-2 max-[561px]:p-4',
+    )}
+  >
+    <span class="shrink-0" aria-hidden="true">
+      {logo ? (
+        <ResponsiveImage
+          src={logo}
+          alt=""
+          width={48}
+          height={48}
+          className="size-12 object-contain"
+        />
+      ) : (
+        <span
+          class={cn(
+            'grid size-12 place-items-center',
+            'border border-[#62717d] bg-linear-[#384652,#1a232c]',
+            'font-semibold text-[#b2cfce] uppercase',
+          )}
+        >
+          {initials}
+        </span>
+      )}
+    </span>
+    <span
+      class={cn(
+        'min-w-0 flex-1',
+        'font-portfolio-serif text-[clamp(18px,3vw,24px)] leading-tight wrap-anywhere',
+      )}
+    >
+      {role}
+      <small class="mt-2 block font-sans text-sm tracking-[.06em] text-[#a2ccec]">
+        {company}
+      </small>
+    </span>
+    <span
+      class={cn(
+        'text-sm max-[561px]:order-1 max-[561px]:w-full',
+        first ? 'text-[#abdb94]' : 'text-[#b5c9d3]',
+      )}
+    >
+      {start}
+      {end && ` — ${end}`}
+    </span>
+    <span
+      aria-hidden="true"
+      class="text-[22px] text-[#b3ccdc] before:content-['+'] group-open:before:content-['−']"
+    ></span>
+  </summary>
+  <p class="max-w-[78ch] px-6 pb-6 text-[#c1ccd3] max-[561px]:px-4 max-[561px]:pb-4">
+    {description}
+  </p>
+</details>

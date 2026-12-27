@@ -1,0 +1,43 @@
+---
+import cn from '@repo/utils/cn'
+
+const links = [
+  ['/', 'Overview'],
+  ['/projects', 'Projects'],
+  ['/career', 'Career'],
+]
+const pathname = Astro.url.pathname.replace(/\/$/, '') || '/'
+---
+
+<header class="portfolio-chrome">
+  <nav
+    aria-label="Portfolio"
+    class="mx-auto flex w-[92%] max-w-280 items-center"
+  >
+    <div class="mr-3 grid h-17 w-30 skew-x-[-17deg] place-items-center border-x border-[#06090c] bg-linear-[135deg,#191617,#49372d] shadow-[inset_1px_0_#ffffff21] max-[681px]:hidden">
+      <img
+        src="/images/Black Logo.png"
+        alt="AR"
+        width="52"
+        height="52"
+        class="skew-x-17 filter-[brightness(0)_invert(52%)_sepia(98%)_saturate(2534%)_hue-rotate(338deg)]"
+      />
+    </div>
+    {links.map(([href, label]) => (
+      <a
+        href={href}
+        aria-current={pathname === href ? 'page' : undefined}
+        class={cn(
+          'grid h-17 skew-x-[-17deg] place-items-center border-x border-[#06090c] px-[3vw]',
+          'font-portfolio-serif tracking-[.16em] text-[#afb9c1] uppercase',
+          'shadow-[inset_1px_0_#ffffff21] text-shadow-[1px_2px_3px_#000]',
+          'hover:nav-selected aria-[current=page]:nav-selected',
+          'max-[681px]:h-13.5 max-[681px]:flex-1 max-[681px]:px-0',
+          'max-[681px]:text-[clamp(10px,3vw,14px)] max-[681px]:tracking-[.08em]',
+        )}
+      >
+        <span class="skew-x-17">{label}</span>
+      </a>
+    ))}
+  </nav>
+</header>

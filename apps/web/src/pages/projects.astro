@@ -1,0 +1,17 @@
+---
+import Shell from '../components/layouts/Shell.astro'
+import ProjectList from '../components/projects/ProjectList.astro'
+import { api } from '../lib/api'
+import type { Project } from '../types'
+
+const projects = await api<Project[]>('/api/projects')
+---
+
+<Shell
+  title="Projects"
+  description="A collection of software projects built by Aradea Atfal Risdianto."
+  wide
+>
+  <h1 class="page-title">Projects</h1>
+  <ProjectList projects={projects} />
+</Shell>

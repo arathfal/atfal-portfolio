@@ -1,7 +1,21 @@
 ---
 import Shell from '../components/layouts/Shell.astro'
+import Hero from '../components/overview/Hero.astro'
+import TechnologyStack from '../components/overview/TechnologyStack.astro'
+import FeaturedProjects from '../components/projects/FeaturedProjects.astro'
+import { api } from '../lib/api'
+import type { Project } from '../types'
+
+const featured = await api<Project[]>('/api/projects', {
+  query: { featured: true },
+})
 ---
 
-<Shell title="Software Engineer" description="Atfal is Software Engineer">
-  <p class="island-shell px-6 py-8 text-ink">Test</p>
+<Shell
+  title="Software Engineer"
+  description="Aradea Atfal Risdianto, software engineer based in Jakarta. Selected projects, technologies and contact information."
+>
+  <Hero />
+  <TechnologyStack />
+  <FeaturedProjects projects={featured} />
 </Shell>

@@ -1,0 +1,19 @@
+---
+import Shell from '../components/layouts/Shell.astro'
+import ExperienceCard from '../components/career/ExperienceCard.astro'
+import { api } from '../lib/api'
+import type { Experience } from '../types'
+
+const experiences = await api<Experience[]>('/api/career')
+---
+
+<Shell
+  title="Career"
+  description="Software engineering roles and work experience of Aradea Atfal Risdianto."
+>
+  <h1 class="page-title">Career</h1>
+  <h2 class="section-title">Experience</h2>
+  {experiences.map((experience, index) => (
+    <ExperienceCard experience={experience} first={index === 0} />
+  ))}
+</Shell>

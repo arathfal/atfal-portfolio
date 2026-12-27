@@ -1,0 +1,22 @@
+---
+import { ResponsiveImage } from '@repo/ui/components'
+
+interface Props {
+  src: string
+  alt: string
+  sizes: string
+  priority?: boolean
+}
+
+const { src, alt, sizes, priority } = Astro.props
+---
+
+<ResponsiveImage
+  src={src}
+  alt={alt}
+  sizes={sizes}
+  priority={priority}
+  width={532}
+  height={266}
+  className="block aspect-2/1 h-auto w-full bg-[#0b1219] object-cover"
+/>

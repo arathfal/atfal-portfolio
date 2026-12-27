@@ -1,2 +1,34 @@
-@import '@repo/ui/styles.css';
+@import 'tailwindcss';
 @source '../';
+
+@theme {
+  --font-portfolio-serif: Georgia, serif;
+}
+
+@utility portfolio-panel {
+  @apply border border-[#465661] bg-linear-[115deg,#2e3b45eb,#111921f5] shadow-[0_5px_14px_#0004,inset_0_1px_#fff1];
+}
+
+@utility page-title {
+  @apply font-portfolio-serif text-[clamp(30px,4vw,50px)] leading-[1.2] tracking-[.06em] text-[#f2f7ff] text-shadow-[0_0_12px_#73b1ef55];
+}
+
+@utility section-title {
+  @apply mt-9 mb-4 flex items-center gap-[18px] text-[15px] font-medium tracking-[.16em] text-[#b2cfce] uppercase after:h-px after:flex-1 after:bg-linear-[90deg,#9dbec453,transparent] after:content-[''];
+}
+
+@utility project-link {
+  @apply border px-3.5 py-[11px] text-[13px] font-semibold tracking-[.08em] text-white uppercase shadow-[0_2px_5px_#0005] hover:brightness-120;
+}
+
+@utility project-highlight {
+  @apply border-[#94c9ff] shadow-[0_0_20px_#528dee55];
+}
+
+@utility portfolio-chrome {
+  @apply border-b border-black bg-linear-[110deg,#221e1d,#222933_42%,#080c11] shadow-[0_4px_18px_#000b];
+}
+
+@utility nav-selected {
+  @apply bg-white/5 bg-[image:radial-gradient(ellipse_at_bottom,#426ca7aa,transparent_80%)] text-white shadow-[inset_0_-2px_#82bbff] text-shadow-[0_0_9px_#67acff,0_0_18px_#428aff];
+}

@@ -1,0 +1,95 @@
+---
+import cn from '@repo/utils/cn'
+import ProjectThumbnail from './ProjectThumbnail.astro'
+import type { Project } from '../../types'
+
+interface Props {
+  project: Project
+  priority?: boolean
+}
+
+const { project, priority } = Astro.props
+const links = [
+  {
+    label: 'Live Demo',
+    href: project.demoUrl,
+    className: 'border-[#8bad78] bg-linear-[#477640,#26472a]',
+  },
+  {
+    label: 'Source Code',
+    href: project.repoUrl,
+    className: 'border-[#62717d] bg-linear-[#384652,#1a232c]',
+  },
+].filter(({ href }) => href)
+---
+
+<article
+  id={'project-' + project.id}
+  data-project
+  class={cn(
+    'portfolio-panel flex scroll-mt-6 flex-col',
+    'target:project-highlight data-[highlighted]:project-highlight',
+  )}
+>
+  <ProjectThumbnail
+    src={project.thumbnail}
+    alt={`Preview of ${project.title}`}
+    sizes="(min-width: 1152px) 532px, (min-width: 1024px) calc(50vw - 44px), (min-width: 640px) calc(50vw - 36px), calc(100vw - 40px)"
+    priority={priority}
+  />
+  <div class="p-5">
+    <button
+      hidden
+      type="button"
+      data-copy-project
+      aria-label={`Copy link to ${project.title}`}
+      title="Copy project link"
+      class={cn(
+        'group float-right -mt-2 -mr-2 size-11 cursor-pointer text-[#abc6d9]',
+        'hover:text-white focus-visible:text-white',
+        'data-[copied]:text-[#abdb94]',
+      )}
+    >
+      <svg
+        class="mx-auto"
+        width="20"
+        height="20"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        stroke-linejoin="round"
+        aria-hidden="true"
+      >
+        <path
+          class="group-data-[copied]:hidden"
+          d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"
+        />
+        <path class="hidden group-data-[copied]:block" d="m5 12 4 4L19 6" />
+      </svg>
+    </button>
+    <h2 class="mb-1.5 font-portfolio-serif text-2xl tracking-[.06em] text-white">
+      {project.title}
+    </h2>
+    <small class="tracking-[.06em] text-[#a2ccec]">
+      {project.techStack.join(' · ')}
+    </small>
+    <p class="mt-3 max-w-[62ch] text-[#c1ccd3]">{project.description}</p>
+  </div>
+  {links.length > 0 && (
+    <div class="mt-auto flex flex-wrap gap-2.5 px-5 pb-5">
+      {links.map(({ label, href, className }) => (
+        <a
+          class={cn('project-link', className)}
+          href={href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${label} — ${project.title}`}
+        >
+          {label} ↗
+        </a>
+      ))}
+    </div>
+  )}
+</article>

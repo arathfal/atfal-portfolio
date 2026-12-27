@@ -1,23 +1,40 @@
 ---
+import cn from '@repo/utils/cn'
+import { getImage } from 'astro:assets'
 import '../../styles/global.css'
-import { Footer, Header, ThemeToogle } from '@repo/ui/layouts'
+import Header from './Header.astro'
+import mist from '../../assets/mist.jpg'
 
+const background = await getImage({
+  src: mist,
+  width: 1120,
+  format: 'webp',
+  quality: 65,
+})
 interface Props {
   title: string
   description: string
   canonical?: URL
   image?: URL
+  wide?: boolean
   ogType?: 'website' | 'article'
 }
 
-const { title, description, canonical, image, ogType = 'website' } = Astro.props
+const {
+  title,
+  description,
+  canonical,
+  image,
+  wide = false,
+  ogType = 'website',
+} = Astro.props
 ---
 
-<html lang="en">
+<html lang="en" class="bg-[#080e13] scheme-dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" href="data:," />
+
     <title>Aradea Atfal Risdianto - {title}</title>
     <meta name="description" content={description} />
     <meta property="og:title" content={`Aradea Atfal Risdianto - ${title}`} />
@@ -32,20 +49,41 @@ const { title, description, canonical, image, ogType = 'website' } = Astro.props
     />
     <link rel="icon" type="image/png" href="/images/Black Logo.png" />
   </head>
-  <body class="flex min-h-dvh flex-col">
-    <Header
-      currentPath={Astro.url.pathname}
-      items={[
-        { label: 'About', href: '/about' },
-        { label: 'Projects', href: '/projects' },
-        { label: 'Career', href: '/career' },
-      ]}
+
+  <body
+    style={`--mist: url("${background.src}")`}
+    class={cn(
+      'flex min-h-dvh flex-col',
+      'bg-[linear-gradient(#09121bef,#142431c9_35%,#080e13fa_92%),var(--mist)] bg-cover bg-fixed bg-center',
+      'font-sans leading-[1.55] text-[#dae6eb]',
+      '[&_a:focus-visible]:outline-2',
+      '[&_a:focus-visible]:outline-offset-2 [&_a:focus-visible]:outline-[#96cfff]',
+    )}
+  >
+    <Header />
+    <main
+      class={cn(
+        'mx-auto mb-12.5 flex-1 pt-[clamp(32px,6vh,72px)]',
+        wide ? 'w-full max-w-6xl px-5 sm:px-6 lg:px-8' : 'w-[92%] max-w-280',
+      )}
     >
-      <ThemeToogle client:load />
-    </Header>
-    <main class="page-wrap flex-1 py-10">
       <slot />
     </main>
-    <Footer />
+    <footer class="portfolio-chrome">
+      <div
+        class={cn(
+          'mx-auto flex w-[92%] max-w-280 flex-wrap justify-between gap-2 py-4.5',
+          'text-[13px] text-[#a8b4be]',
+        )}
+      >
+        © 2026 Aradea Atfal Risdianto
+        <a
+          class="text-[#c1def5] hover:text-white"
+          href="mailto:aradeaa9@gmail.com"
+        >
+          aradeaa9@gmail.com
+        </a>
+      </div>
+    </footer>
   </body>
 </html>
