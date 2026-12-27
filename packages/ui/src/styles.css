@@ -1,0 +1,366 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&display=swap');
+@import 'tailwindcss';
+@source './layouts';
+@plugin '@tailwindcss/typography';
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Brand tokens exposed as Tailwind CSS v4 utilities. */
+@theme inline {
+  /* Brand */
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-active: var(--primary-active);
+  --color-primary-light: var(--primary-light);
+  --color-primary-muted: var(--primary-muted);
+
+  /* Text */
+  --color-ink: var(--ink);
+  --color-ink-secondary: var(--ink-secondary);
+  --color-ink-muted: var(--ink-muted);
+  --color-on-primary: var(--on-primary);
+
+  /* Background */
+  --color-canvas: var(--canvas);
+  --color-canvas-soft: var(--canvas-soft);
+  --color-canvas-cream: var(--canvas-cream);
+
+  /* Border */
+  --color-border: var(--hairline);
+  --color-border-input: var(--hairline-input);
+
+  /* Accent */
+  --color-ruby: var(--ruby);
+  --color-magenta: var(--magenta);
+  --color-lemon: var(--lemon);
+
+  /* Surface */
+  --color-panel: var(--panel);
+  --color-panel-strong: var(--panel-strong);
+  --color-header: var(--header);
+
+  /* Effects */
+  --color-glint: var(--glint);
+  --color-shadow: var(--shadow-color);
+  --color-glow-primary: var(--glow-primary);
+  --color-glow-secondary: var(--glow-secondary);
+
+  /* Typography */
+  --font-sans: 'Manrope', Arial, sans-serif;
+  --font-display: 'Manrope', Arial, sans-serif;
+
+  --text-display-xxl: 56px;
+  --text-display-xl: 48px;
+  --text-display-lg: 32px;
+  --text-display-md: 26px;
+  --text-heading-lg: 22px;
+  --text-heading-md: 20px;
+  --text-heading-sm: 18px;
+  --text-body-lg: 16px;
+  --text-body-md: 15px;
+  --text-body-tabular: 14px;
+  --text-button-md: 16px;
+  --text-button-sm: 14px;
+  --text-caption: 13px;
+  --text-micro: 11px;
+  --text-micro-cap: 10px;
+}
+
+:root {
+  color-scheme: light dark;
+
+  --primary: light-dark(#285b3e, #91c9a2);
+  --primary-hover: light-dark(#204a32, #b3e4be);
+  --primary-active: light-dark(#193c29, #7db88f);
+  --primary-light: light-dark(#437650, #c4eccb);
+  --primary-muted: light-dark(#dfebdf, #233a2c);
+  --ink: light-dark(#272821, #f0ebe0);
+  --ink-secondary: light-dark(#42483d, #c9cec2);
+  --ink-muted: light-dark(#545e50, #a6afa3);
+  --on-primary: light-dark(#fffdf4, #13231a);
+  --canvas: light-dark(#f2efe6, #101311);
+  --canvas-soft: light-dark(#e7e5db, #161b18);
+  --canvas-cream: light-dark(#ede4d4, #24221c);
+  --hairline: light-dark(#cecabe, #383e37);
+  --hairline-input: light-dark(#7d8576, #69786b);
+  --ruby: light-dark(#9a3d31, #eb8b78);
+  --magenta: light-dark(#915570, #d49cb8);
+  --lemon: light-dark(#81501e, #e3b582);
+  --panel: light-dark(rgb(241 239 229 / 90%), rgb(24 29 26 / 92%));
+  --panel-strong: light-dark(#faf8f0, #222923);
+  --header: light-dark(rgb(246 243 232 / 94%), rgb(20 24 22 / 94%));
+  --glint: light-dark(rgb(255 255 255 / 80%), rgb(235 224 200 / 10%));
+  --shadow-color: light-dark(rgb(42 45 35 / 14%), rgb(0 0 0 / 40%));
+  --glow-primary: light-dark(rgb(52 108 68 / 13%), rgb(86 145 105 / 24%));
+  --glow-secondary: light-dark(rgb(174 99 52 / 13%), rgb(183 98 56 / 19%));
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+@layer base {
+  a {
+    color: var(--color-primary);
+    text-decoration-color: color-mix(
+      in srgb,
+      var(--color-primary) 35%,
+      transparent
+    );
+  }
+
+  a:hover {
+    color: var(--color-primary-hover);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--primary);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--primary-muted);
+    color: var(--ink);
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+html,
+body,
+#app {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  color: var(--ink);
+  font-family: var(--font-sans);
+  background-color: var(--canvas);
+  background-image:
+    radial-gradient(
+      1000px 680px at 78% 10%,
+      var(--glow-primary),
+      transparent 58%
+    ),
+    radial-gradient(
+      800px 560px at 12% 16%,
+      var(--glow-secondary),
+      transparent 62%
+    ),
+    linear-gradient(180deg, var(--canvas) 0%, var(--canvas-soft) 100%);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-size: 0.9em;
+  border: 1px solid var(--hairline);
+  background: var(--panel-strong);
+  border-radius: 2px;
+  padding: 2px 7px;
+}
+pre code {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  border-radius: 0;
+  font-size: inherit;
+  color: inherit;
+}
+
+.page-wrap {
+  width: min(1080px, calc(100% - 2rem));
+  margin-inline: auto;
+}
+.display-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+}
+
+.island-shell {
+  border: 1px solid var(--hairline);
+  border-radius: 2px;
+  background:
+    radial-gradient(
+      ellipse at top right,
+      var(--panel-glow, transparent),
+      transparent 64%
+    ),
+    linear-gradient(165deg, var(--panel-strong), var(--panel));
+  box-shadow:
+    0 1px 0 var(--glint) inset,
+    0 16px 30px var(--shadow-color);
+}
+
+.theme-button {
+  --focus-ring: var(--ink-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--hairline-input);
+  border-radius: 2px;
+  padding: 0.5rem 0.875rem;
+  background-color: var(--panel-strong);
+  box-shadow: inset 0 1px 0 var(--glint);
+  color: var(--ink);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.theme-button:hover:not(:disabled) {
+  background-color: var(--primary-muted);
+  color: var(--ink);
+}
+
+.theme-button-primary {
+  --focus-ring: var(--primary);
+  border-color: var(--primary);
+  background-color: var(--primary);
+  color: var(--on-primary);
+}
+
+.theme-button-primary:hover:not(:disabled) {
+  border-color: var(--primary-hover);
+  background-color: var(--primary-hover);
+  color: var(--on-primary);
+}
+
+.theme-button-primary:active:not(:disabled) {
+  background-color: var(--primary-active);
+  color: var(--on-primary);
+}
+
+.theme-button-danger {
+  --focus-ring: var(--ruby);
+  --on-danger: light-dark(#fffdf4, #25100e);
+  border-color: var(--ruby);
+  background-color: var(--ruby);
+  color: var(--on-danger);
+}
+
+.theme-button-danger:hover:not(:disabled) {
+  border-color: color-mix(in srgb, var(--ruby) 88%, var(--canvas));
+  background-color: color-mix(in srgb, var(--ruby) 88%, var(--canvas));
+  color: var(--on-danger);
+}
+
+.theme-button:disabled,
+.theme-input:disabled {
+  cursor: not-allowed;
+  opacity: 0.55;
+}
+
+.theme-field {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.theme-field label {
+  color: var(--ink-secondary);
+  font-size: var(--text-body-tabular);
+  font-weight: 700;
+}
+
+.theme-input {
+  --focus-ring: var(--primary);
+  width: 100%;
+  min-width: 0;
+  border: 1px solid var(--hairline-input);
+  border-radius: 2px;
+  padding: 0.5rem 0.75rem;
+  background-color: var(--panel-strong);
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.theme-input::placeholder {
+  color: var(--ink-muted);
+}
+
+.theme-button,
+input.theme-input {
+  height: 40px;
+}
+
+textarea.theme-input {
+  resize: vertical;
+}
+
+.theme-button:focus-visible,
+.theme-input:focus {
+  border-color: var(--focus-ring);
+  outline: none;
+  box-shadow:
+    0 0 0 1px color-mix(in srgb, var(--focus-ring) 90%, transparent),
+    0 0 0 4px color-mix(in srgb, var(--focus-ring) 25%, transparent);
+}
+
+@media (forced-colors: active) {
+  .theme-button:focus-visible,
+  .theme-input:focus {
+    border-color: Highlight;
+  }
+}
+
+button {
+  cursor: pointer;
+}
+button,
+.island-shell,
+a {
+  transition:
+    background-color 180ms ease,
+    color 180ms ease,
+    border-color 180ms ease,
+    transform 180ms ease;
+}
+.island-kicker {
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  font-weight: 700;
+  font-size: 0.69rem;
+  color: var(--lemon);
+}
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  border-bottom: 2px solid transparent;
+  padding: 0.625rem 0.5rem;
+  color: var(--ink-secondary);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.nav-link:hover,
+.nav-link.is-active {
+  border-bottom-color: var(--lemon);
+  color: var(--lemon);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise-in {
+    animation: rise-in 700ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  }
+}
+
+@keyframes rise-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

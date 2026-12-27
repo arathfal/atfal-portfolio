@@ -5,8 +5,16 @@
   "scripts": {
     "dev": "pnpm -r --parallel --filter './apps/*' dev",
     "build": "pnpm -r --filter './apps/*' build",
-    "check": "pnpm -r --if-present typecheck"
+    "check": "pnpm -r --if-present typecheck",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
   },
   "license": "ISC",
-  "packageManager": "pnpm@10.13.1"
+  "packageManager": "pnpm@10.13.1",
+  "devDependencies": {
+    "@tailwindcss/vite": "catalog:",
+    "prettier": "catalog:",
+    "prettier-plugin-astro": "1.1.2",
+    "prettier-plugin-tailwindcss": "catalog:"
+  }
 }

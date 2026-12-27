@@ -1,0 +1,26 @@
+{
+  "name": "@repo/ui",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    "./components": "./src/components/index.ts",
+    "./layouts": "./src/layouts/index.ts",
+    "./styles.css": "./src/styles.css"
+  },
+  "peerDependencies": {
+    "react": "catalog:"
+  },
+  "dependencies": {
+    "@repo/utils": "workspace:*",
+    "tailwindcss": "catalog:",
+    "@tailwindcss/typography": "^0.5.16"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:"
+  },
+  "scripts": {
+    "format": "pnpm -w exec prettier --write packages/ui",
+    "format:check": "pnpm -w exec prettier --check packages/ui"
+  }
+}

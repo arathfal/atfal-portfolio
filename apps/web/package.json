@@ -9,9 +9,19 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "format": "pnpm -w exec prettier --write apps/web",
+    "format:check": "pnpm -w exec prettier --check apps/web"
   },
   "dependencies": {
-    "astro": "^7.4.5"
+    "@repo/ui": "workspace:*",
+    "@astrojs/react": "^7.1.2",
+    "astro": "^7.4.5",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:"
   }
 }
