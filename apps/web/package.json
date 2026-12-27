@@ -14,14 +14,17 @@
     "format:check": "pnpm -w exec prettier --check apps/web"
   },
   "dependencies": {
-    "@repo/ui": "workspace:*",
     "@astrojs/react": "^7.1.2",
+    "@repo/ui": "workspace:*",
+    "@repo/utils": "workspace:*",
     "astro": "^7.4.5",
+    "ofetch": "^1.5.1",
     "react": "catalog:",
     "react-dom": "catalog:"
   },
   "devDependencies": {
     "@types/react": "catalog:",
-    "@types/react-dom": "catalog:"
+    "@types/react-dom": "catalog:",
+    "tailwindcss": "catalog:"
   }
 }
